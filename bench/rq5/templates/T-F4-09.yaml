@@ -1,0 +1,66 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F4-09
+family: F4
+split: test
+provisional: true
+card_en: My supervisor may see my location on working days 08:00-17:00, and outside those hours only when I am away from home
+  and on call.
+card_vi: Quản lý được xem vị trí ngày làm việc 08:00–17:00; ngoài giờ đó chỉ khi tôi không ở nhà và đang trực.
+attributes_needed:
+- atHome
+- dayType
+- minute
+- onCall
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { (!context.atHome) && context.onCall };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: not
+      args:
+      - op: 'true'
+        args:
+        - atHome
+    - op: 'true'
+      args:
+      - onCall

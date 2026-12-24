@@ -1,0 +1,36 @@
+# Confirmatory owners (PREREG v1.0 §2): included == 1 in results/data/owners.csv, pilot owners removed.
+es_00eabed2
+es_098a72a5
+es_0a986513
+es_0bfc35e2
+es_1155ff54
+es_11b5ec4d
+es_1538c99f
+es_24e40c4c
+es_33a85c34
+es_3600d531
+es_481f4dd2
+es_5119d0f8
+es_5152a2df
+es_59818cd2
+es_59eefae0
+es_5ef64122
+es_665514de
+es_74b86067
+es_7ce37510
+es_8023fe1a
+es_806289bc
+es_81536b0a
+es_83cf687b
+es_99b204c0
+es_a5a30f76
+es_a5cdf89d
+es_a7599a50
+es_b9724848
+es_c48ce857
+es_ca820d43
+es_ccaf77f0
+# es_cda3bbf7  excluded: 0 test minutes (calibration part reaches the end of its 4 days); no valid coordinates
+es_cf722aa9
+es_d7d20e2e
+es_e65577c1

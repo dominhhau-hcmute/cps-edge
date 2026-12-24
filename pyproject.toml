@@ -1,0 +1,71 @@
+[project]
+name = "cpsedge"
+version = "0.2.0"
+description = "CPS-Edge: access control over frozen conformal evidence (Freeze the Evidence, IEEE TDSC)"
+readme = "README.md"
+authors = [
+        { name = "Do Minh Hau", email = "dominhhau@hcmute.edu.vn" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "cedarpy==4.12.2",
+    "cryptography>=50.0.2",
+    "dd>=0.6.0",
+    "fastapi>=0.165.0",
+    "holidays>=0.108",
+    "httpx>=0.29.0",
+    "numpy>=2.4.6",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "pydantic>=2",
+    "pyyaml>=6.0.3",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.17.1",
+    "skl2onnx>=1.20.0",
+    "tzdata>=2026.6",
+    "uvicorn>=0.55.0",
+    "z3-solver>=5.4.1.0",
+]
+
+
+
+[build-system]
+requires = ["uv_build>=0.13.3,<0.14.0"]
+build-backend = "uv_build"
+
+[project.scripts]
+cpsedge = "cpsedge.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.importlinter]
+root_package = "cpsedge"
+
+[[tool.importlinter.contracts]]
+name = "Server store never sees raw features (D1)"
+type = "forbidden"
+source_modules = ["cpsedge.record_store"]
+forbidden_modules = ["cpsedge.predsvc"]
+
+[[tool.importlinter.contracts]]
+name = "Consumers reach records only through the PDP"
+type = "forbidden"
+source_modules = ["cpsedge.pep"]
+forbidden_modules = ["cpsedge.record_store"]
+
+[[tool.importlinter.contracts]]
+name = "PDP does not pull in policy authoring"
+type = "forbidden"
+source_modules = ["cpsedge.pdp"]
+forbidden_modules = ["cpsedge.authoring"]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.15",
+    "import-linter>=2.16",
+    "pytest>=9.2.0",
+    "ruff>=0.17.5",
+]

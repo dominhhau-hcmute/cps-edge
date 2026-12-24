@@ -1,0 +1,42 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F2-04
+family: F2
+split: dev
+provisional: true
+card_en: HR may see my location on days off between 10:00 and 16:00, never on working days.
+card_vi: Nhân sự được xem vị trí của tôi vào ngày nghỉ từ 10:00 đến 16:00, không bao giờ vào ngày làm việc.
+attributes_needed:
+- dayType
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "off" && context.minute >= 600 && context.minute < 960 };
+semantics:
+- effect: permit
+  roles:
+  - hr
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - 'off'
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 600
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 960

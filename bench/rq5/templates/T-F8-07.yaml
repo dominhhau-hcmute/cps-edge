@@ -1,0 +1,57 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F8-07
+family: F8
+split: test
+provisional: true
+card_en: My supervisor may look at my location in the morning.
+card_vi: Quản lý được xem vị trí của tôi vào buổi sáng.
+attributes_needed:
+- accessMinute
+- minute
+- role
+notes: 'ambiguous: one gold per interpretation'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.minute >= 360 && context.minute < 720 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: cmp
+      args:
+      - minute
+      - '>='
+      - 360
+    - op: cmp
+      args:
+      - minute
+      - <
+      - 720
+interpretations:
+- id: T-F8-07-A
+  reading_en: records made 06:00-12:00
+  reading_vi: bản ghi tạo 06:00–12:00
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.minute >= 360 && context.minute < 720 };
+- id: T-F8-07-B
+  reading_en: viewing in the morning 06:00-12:00, any record
+  reading_vi: xem vào buổi sáng 06:00–12:00, bản ghi nào cũng được
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.accessMinute >= 360 && context.accessMinute < 720 };

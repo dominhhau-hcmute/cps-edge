@@ -1,0 +1,78 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F3-09
+family: F3
+split: test
+provisional: true
+card_en: HR may see my location on working days 09:00-17:00, and also on days off if I am on call, but only from 08:00 to
+  20:00.
+card_vi: Nhân sự được xem vị trí ngày làm việc 09:00–17:00, và ngày nghỉ khi tôi trực nhưng chỉ 08:00–20:00.
+attributes_needed:
+- dayType
+- minute
+- onCall
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 540 && context.minute < 1020 };
+
+  permit (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "off" && context.onCall && context.minute >= 480 && context.minute < 1200 };
+semantics:
+- effect: permit
+  roles:
+  - hr
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 540
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020
+- effect: permit
+  roles:
+  - hr
+  when:
+    op: and
+    args:
+    - op: and
+      args:
+      - op: eq
+        args:
+        - dayType
+        - 'off'
+      - op: 'true'
+        args:
+        - onCall
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1200

@@ -1,0 +1,30 @@
+id: G-03
+family: F3
+split: test
+provisional: true
+card: "Supervisor may see location on working days 08:00-17:00 except the 12:00-13:00 lunch break; on days off only when on call; never at home."
+attributes_needed: [dayType, minute, onCall, atHome]
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when {
+    (context.dayType == "work" && context.minute >= 480 && context.minute <= 1020)
+    || (context.dayType == "off" && context.onCall)
+  };
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.minute >= 720 && context.minute < 780 };
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.atHome };

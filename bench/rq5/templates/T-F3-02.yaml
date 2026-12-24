@@ -1,0 +1,63 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F3-02
+family: F3
+split: train
+provisional: true
+card_en: My supervisor may see my location on working days 08:00-17:00; on days off only when I am on call.
+card_vi: Quản lý được xem vị trí ngày làm việc 08:00–17:00; ngày nghỉ chỉ khi tôi đang trực.
+attributes_needed:
+- dayType
+- minute
+- onCall
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "off" && context.onCall };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - 'off'
+    - op: 'true'
+      args:
+      - onCall

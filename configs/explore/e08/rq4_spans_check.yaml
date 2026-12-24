@@ -1,0 +1,18 @@
+# E08 check: copy of configs/rq4/confirm.yaml; changed: stage, out_dir. The OLD harness (python -m cpsedge.harness.rq4)
+# after the owner_task(samples=...) change; gap_attack.csv must equal the confirmatory RQ4 bundle.
+rq: rq4
+stage: explore-e08-spans
+owners_file: configs/confirm_owners.txt
+policy: gold
+method: aci
+arm: FROZEN
+workloads: [W2, W3a]
+g_min: [0, 15, 30, 60]             # gap (minutes)
+rho: [0, 0.02, 0.05, 0.1]          # randomisation rate
+attackers: [final_gap, transcript]
+auc_ci: {by: owner, resamples: 2000}
+fpr_operating_point: 0.05
+stores: {records: store/records.sqlite, policies: store/policy.sqlite}
+data_root: data
+workloads_dir: data/workloads_confirm      # pilot keeps data/workloads (assignment.csv is rewritten per build)
+out_dir: results/explore/e08/spans_check

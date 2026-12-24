@@ -1,0 +1,16 @@
+# CPS-Edge frozen addendum 'rq6' (see configs/DEVIATIONS.md). Do not edit by hand: scripts/freeze.py
+# version 0.2.0  commit 3d75ef523d37c1b1a13226b9c27d7957bd9141e3  code ?  frozen_at 2026-12-01T13:26:19Z
+# 13 files, sha256 of LF-normalised bytes
+c355a09ffbef7bc89607cfe69e412ee679f16e1bb058dd0e6b31501da01314e0  android/app/src/main/assets/m6/m6_meta.json
+0925f3727ebcc074f35bdb4b5bcfb533639bd55c8fb532bd4a6732aa56370c2b  android/app/src/main/java/vn/cpsedge/field/M6Phone.kt
+f2fdeebb5d7e915deb8ae9343c03beee1743ba4803704800c450428ee2d24acf  configs/PREREG_RQ6_addendum.md
+6de66d176180b327cbe519587545d299a9452420c0821ee551f7b7e48909b4e2  configs/rq6/confirm.yaml
+1031ee922fbf6d94f4920560c88c546108876edd6b88a754c91117def2f724d4  src/cpsedge/field/phone.py
+ab2b8e7f13f286425690e3f974034240e38b5447a19c7901d6b7814c45a88404  src/cpsedge/harness/rq6.py
+4479e62a0ae7ef25812afe3b9cf1338c4198c5fd5bd08b59921d870a2cf572dc  src/cpsedge/predsvc/onnx_export.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/cpsedge/service/__init__.py
+0d386117546d2aad1837718b5046b7c13c09c766f03ed05adf66fddba784a108  src/cpsedge/service/app.py
+a19f431feac18dffd6b1d20fbaad0cf81c80fcfbef601cf81a7854d46a476d3b  src/cpsedge/service/core.py
+001ae08911cabe29883986b49ab58dd808e6704a093e39d31836082b43505cb8  src/cpsedge/service/latency.py
+8eb132f170bcebcd95a1d581389a4501c815a3e1527f4b682be18c78e142000f  src/cpsedge/service/security.py
+7ce248afc52b1736c2072541b850ae9a19c3fe36b945801b2601890503a57a84  src/cpsedge/service/world.py

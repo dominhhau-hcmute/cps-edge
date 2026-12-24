@@ -1,0 +1,85 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F8-06
+family: F8
+split: test
+provisional: true
+card_en: My supervisor can check my location outside work hours only when I am on call.
+card_vi: Quản lý chỉ được xem vị trí ngoài giờ làm khi tôi trực.
+attributes_needed:
+- dayType
+- minute
+- onCall
+- role
+notes: 'ambiguous: one gold per interpretation'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.onCall };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: 'true'
+    args:
+    - onCall
+interpretations:
+- id: T-F8-06-A
+  reading_en: in hours (08:00-17:00 work days) always, outside only on call
+  reading_vi: trong giờ thì luôn được; ngoài giờ chỉ khi trực
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.onCall };
+- id: T-F8-06-B
+  reading_en: 'only outside hours, and only on call (in hours not mentioned: denied)'
+  reading_vi: chỉ ngoài giờ và khi trực
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { (!(context.dayType == "work" && context.minute >= 480 && context.minute < 1020)) && context.onCall };

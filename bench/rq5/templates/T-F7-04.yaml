@@ -1,0 +1,43 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F7-04
+family: F7
+split: dev
+provisional: true
+card_en: No one may look at my location after 18:00 (viewing time); before that my supervisor may see working-day records.
+card_vi: Không ai được xem vị trí của tôi sau 18:00 (giờ xem); trước đó quản lý được xem bản ghi ngày làm việc.
+attributes_needed:
+- accessMinute
+- dayType
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" };
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.accessMinute >= 1080 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: eq
+    args:
+    - dayType
+    - work
+- effect: forbid
+  roles: null
+  when:
+    op: cmp
+    args:
+    - accessMinute
+    - '>='
+    - 1080

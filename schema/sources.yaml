@@ -1,0 +1,8 @@
+dayType: {accept: [attested], sources: [{name: hr_calendar, kind: machine, cost: 1, ttl_s: 86400, retries: 2}]}
+onCall:  {accept: [attested, testimony],
+          sources: [{name: roster, kind: machine, cost: 1, ttl_s: 300, retries: 2},
+                    {name: owner, kind: owner, cost: 10}]}
+atHome:  {accept: [estimated, testimony], sources: [{name: owner, kind: owner, cost: 10}]}
+role:    {accept: [attested], sources: [{name: idp, kind: machine, cost: 1, ttl_s: 60}]}
+minute:  {accept: [attested], sources: [{name: clock, kind: machine, cost: 0}]}
+accessMinute: {accept: [attested], sources: [{name: clock, kind: machine, cost: 0}]}

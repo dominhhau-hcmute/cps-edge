@@ -1,0 +1,19 @@
+# E04 (exploratory): copy of configs/rq1/confirm.yaml; changed: stage, policy, arms, workloads, outages,
+# stores.policies, workloads_dir, out_dir; arm_methods / arm_stores / repeats removed (no W3b here).
+# HEALTHY CONTROL: same requests, no outage (spec E04 §8 step 4).
+rq: rq1
+stage: explore-e04-G-A4-01-healthy
+datasets: [extrasensory]
+protected_attribute: atHome
+owners_file: configs/confirm_owners.txt
+policy: G-A4-01                  # bench/explore_a4/G-A4-01.yaml, for every owner (not gold)
+method: aci                      # frozen sets = data/annotations/aci (PREREG D4)
+arms: [ARGMAX, STRICT, PARTIAL, KLEENE, BDD, FROZEN]
+workloads: [W3cA4, W3cCTL]
+outages: {default: none}
+owner_answers: none              # RQ1 isolates the evidence layer: withheld records expire
+mode: in_process
+stores: {records: store/records.sqlite, policies: store/explore/policy_G-A4-01.sqlite}
+data_root: data
+workloads_dir: data/workloads_explore/a4/G-A4-01
+out_dir: results/explore/e04/G-A4-01_healthy

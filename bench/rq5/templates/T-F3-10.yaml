@@ -1,0 +1,79 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F3-10
+family: F3
+split: test
+provisional: true
+card_en: My supervisor may see my location on working days 08:00-17:00, except 10:00-10:15 and 15:00-15:15 (breaks).
+card_vi: Quản lý được xem vị trí ngày làm việc 08:00–17:00, trừ giờ nghỉ 10:00–10:15 và 15:00–15:15.
+attributes_needed:
+- dayType
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+
+  forbid (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { (context.minute >= 600 && context.minute < 615) || (context.minute >= 900 && context.minute < 915) };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020
+- effect: forbid
+  roles:
+  - supervisor
+  when:
+    op: or
+    args:
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 600
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 615
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 900
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 915

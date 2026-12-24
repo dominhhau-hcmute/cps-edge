@@ -1,0 +1,47 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F7-06
+family: F7
+split: test
+provisional: true
+card_en: My supervisor may see where I was during lunch (12:00-13:00) only if they look after 13:00. Records from other times
+  may be seen at any time.
+card_vi: Quản lý chỉ được xem tôi ở đâu giờ ăn trưa (12:00–13:00) nếu họ xem sau 13:00. Bản ghi giờ khác thì xem lúc nào cũng
+  được.
+attributes_needed:
+- accessMinute
+- minute
+- role
+notes: '''after 13:00'' = 13:00 or later (convention C3)'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { (!(context.minute >= 720 && context.minute < 780)) || context.accessMinute >= 780 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: or
+    args:
+    - op: not
+      args:
+      - op: and
+        args:
+        - op: cmp
+          args:
+          - minute
+          - '>='
+          - 720
+        - op: cmp
+          args:
+          - minute
+          - <
+          - 780
+    - op: cmp
+      args:
+      - accessMinute
+      - '>='
+      - 780

@@ -1,0 +1,57 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F6-05
+family: F6
+split: test
+provisional: true
+card_en: Customers may see my location on working days 10:00-16:00; my supervisor at any time on working days.
+card_vi: Khách hàng được xem vị trí ngày làm việc 10:00–16:00; quản lý được xem bất kỳ lúc nào ngày làm việc.
+attributes_needed:
+- dayType
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"customer",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 600 && context.minute < 960 };
+
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" };
+semantics:
+- effect: permit
+  roles:
+  - customer
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 600
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 960
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: eq
+    args:
+    - dayType
+    - work

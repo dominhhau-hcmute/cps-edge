@@ -1,0 +1,22 @@
+# W3-home sensitivity template (PREREG X6). NOT a gold template. It lives OUTSIDE bench/templates (which is scanned recursively for gold) and
+# has split "sensitivity". Every supervisor read is permitted except at home, so every home minute is
+# protected and requestable: exposure under G-H0 isolates the atHome evidence from the rest of the policy.
+id: G-H0
+family: H0
+split: sensitivity
+provisional: true
+card: "Supervisor may always see location, except when I am at home."
+attributes_needed: [atHome]
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  );
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.atHome };

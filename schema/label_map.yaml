@@ -1,0 +1,9 @@
+# Label columns -> policy attributes (spec 03 §M3). Verified on the download (notes/extrasensory-profile.md).
+extrasensory:
+  source_time_zone: America/Los_Angeles
+  timestamp_column: timestamp
+  labels:
+    atHome:    "label:LOC_home"
+    atWork:    "label:LOC_main_workplace"
+    inCar:     "label:IN_A_CAR"
+    inMeeting: "label:IN_A_MEETING"

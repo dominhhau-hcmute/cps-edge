@@ -1,0 +1,36 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F5-03
+family: F5
+split: dev
+provisional: true
+card_en: My supervisor may see my location when I am on call. Customers may never see my location.
+card_vi: Quản lý được xem vị trí khi tôi trực. Khách hàng không bao giờ được xem vị trí của tôi.
+attributes_needed:
+- onCall
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.onCall };
+
+  forbid (
+    principal in Role::"customer",
+    action == Action::"read",
+    resource
+  );
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: 'true'
+    args:
+    - onCall
+- effect: forbid
+  roles:
+  - customer
+  when: null

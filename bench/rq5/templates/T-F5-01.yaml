@@ -1,0 +1,41 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F5-01
+family: F5
+split: train
+provisional: true
+card_en: My supervisor may see my location on working days. No one may ever see it while I am at home, even when I am on call.
+card_vi: Quản lý được xem vị trí ngày làm việc. Không ai được xem khi tôi ở nhà, kể cả khi đang trực.
+attributes_needed:
+- atHome
+- dayType
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" };
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.atHome };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: eq
+    args:
+    - dayType
+    - work
+- effect: forbid
+  roles: null
+  when:
+    op: 'true'
+    args:
+    - atHome

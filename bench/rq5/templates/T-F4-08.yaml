@@ -1,0 +1,28 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F4-08
+family: F4
+split: test
+provisional: true
+card_en: My supervisor may see my location at any time while I am not at home, and never while I am at home.
+card_vi: Quản lý được xem vị trí mọi lúc khi tôi không ở nhà, và không bao giờ khi tôi ở nhà.
+attributes_needed:
+- atHome
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { !context.atHome };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: not
+    args:
+    - op: 'true'
+      args:
+      - atHome

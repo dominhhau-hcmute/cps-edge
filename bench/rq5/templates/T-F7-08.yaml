@@ -1,0 +1,58 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F7-08
+family: F7
+split: test
+provisional: true
+card_en: My supervisor may see records from working days when viewing between 07:00 and 19:00, and never records made while
+  I was at home.
+card_vi: Quản lý được xem bản ghi ngày làm việc khi xem trong 07:00–19:00, và không bao giờ xem bản ghi lúc tôi ở nhà.
+attributes_needed:
+- accessMinute
+- atHome
+- dayType
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.accessMinute >= 420 && context.accessMinute < 1140 };
+
+  forbid (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.atHome };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - accessMinute
+        - '>='
+        - 420
+      - op: cmp
+        args:
+        - accessMinute
+        - <
+        - 1140
+- effect: forbid
+  roles:
+  - supervisor
+  when:
+    op: 'true'
+    args:
+    - atHome

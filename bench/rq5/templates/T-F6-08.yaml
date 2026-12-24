@@ -1,0 +1,80 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F6-08
+family: F6
+split: test
+provisional: true
+card_en: My supervisor may see my location on working days 07:00-19:00; customers on the same days 09:00-17:00 only if I am
+  not at home.
+card_vi: Quản lý được xem vị trí ngày làm việc 07:00–19:00; khách hàng cùng ngày 09:00–17:00 và chỉ khi tôi không ở nhà.
+attributes_needed:
+- atHome
+- dayType
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 420 && context.minute < 1140 };
+
+  permit (
+    principal in Role::"customer",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 540 && context.minute < 1020 && (!context.atHome) };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 420
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1140
+- effect: permit
+  roles:
+  - customer
+  when:
+    op: and
+    args:
+    - op: and
+      args:
+      - op: eq
+        args:
+        - dayType
+        - work
+      - op: and
+        args:
+        - op: cmp
+          args:
+          - minute
+          - '>='
+          - 540
+        - op: cmp
+          args:
+          - minute
+          - <
+          - 1020
+    - op: not
+      args:
+      - op: 'true'
+        args:
+        - atHome

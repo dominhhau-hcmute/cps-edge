@@ -1,0 +1,64 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F8-03
+family: F8
+split: dev
+provisional: true
+card_en: My supervisor may see my location in the evening, but not when I am at home.
+card_vi: Quản lý được xem vị trí buổi tối, nhưng không khi tôi ở nhà.
+attributes_needed:
+- atHome
+- minute
+- role
+notes: 'ambiguous: one gold per interpretation'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.minute >= 1080 && context.minute < 1320 && (!context.atHome) };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 1080
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1320
+    - op: not
+      args:
+      - op: 'true'
+        args:
+        - atHome
+interpretations:
+- id: T-F8-03-A
+  reading_en: 18:00-22:00
+  reading_vi: 18:00–22:00
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.minute >= 1080 && context.minute < 1320 && (!context.atHome) };
+- id: T-F8-03-B
+  reading_en: 17:00-23:00
+  reading_vi: 17:00–23:00
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.minute >= 1020 && context.minute < 1380 && (!context.atHome) };

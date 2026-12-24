@@ -1,0 +1,51 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F6-10
+family: F6
+split: test
+provisional: true
+card_en: My supervisor may see my location on working days; customers never when I am at home; customers otherwise only when
+  I am on call.
+card_vi: Quản lý được xem vị trí ngày làm việc; khách hàng không bao giờ khi tôi ở nhà, ngoài ra chỉ khi tôi trực.
+attributes_needed:
+- atHome
+- dayType
+- onCall
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" };
+
+  permit (
+    principal in Role::"customer",
+    action == Action::"read",
+    resource
+  )
+  when { context.onCall && (!context.atHome) };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: eq
+    args:
+    - dayType
+    - work
+- effect: permit
+  roles:
+  - customer
+  when:
+    op: and
+    args:
+    - op: 'true'
+      args:
+      - onCall
+    - op: not
+      args:
+      - op: 'true'
+        args:
+        - atHome

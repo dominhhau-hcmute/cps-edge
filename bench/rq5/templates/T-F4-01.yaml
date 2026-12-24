@@ -1,0 +1,36 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F4-01
+family: F4
+split: train
+provisional: true
+card_en: My supervisor may see my location at any time, except when I am at home.
+card_vi: Quản lý được xem vị trí của tôi mọi lúc, trừ khi tôi ở nhà.
+attributes_needed:
+- atHome
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  );
+
+  forbid (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.atHome };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when: null
+- effect: forbid
+  roles:
+  - supervisor
+  when:
+    op: 'true'
+    args:
+    - atHome

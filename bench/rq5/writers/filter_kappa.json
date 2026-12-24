@@ -1,0 +1,16 @@
+{
+ "judged_by_both": 207,
+ "of": 207,
+ "kept": 109,
+ "kappa_filterers": 0.7208361429534726,
+ "by_page_version": {
+  "rq5-writer-v3": {
+   "judged": 121,
+   "kept": 54
+  },
+  "rq5-writer-v2": {
+   "judged": 86,
+   "kept": 55
+  }
+ }
+}

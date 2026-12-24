@@ -1,0 +1,14 @@
+version: 0.2.0
+seed: 20261106
+year: 2026
+owners: {datasets: [extrasensory, studentlife], n_min_protected_calibration: 100}
+time_zone_default: Asia/Ho_Chi_Minh
+dst_test_owners: {count: 4, time_zone: Europe/Rome}
+enterprise: {holidays_country: VN, roster: {weekend_every: 4, weekday_evenings_per_week: 1}}
+outages: {modes: [none, mcar, burst, adversarial], mcar_rates: [0.05, 0.1, 0.2, 0.3], burst: {rate_per_day: 2, duration_min: [10, 60]}}
+conformal: {method: aci, aci_gamma: 0.005, label_delay_min: 60,   # PREREG D4
+            eps: {atHome: {"true": 0.01, "false": 0.05}},
+            split: {parts: [0.5, 0.25, 0.25], day_boundaries_if_days_ge: 4, fallback: time_quantiles_flagged, buffer_min: 30}}
+protected_attribute: atHome     # parameter for workloads, eligibility threshold and metrics; never hard-coded
+llm: {models: [api-model-id, local-open-model-id], temperature: 0.7, k: 5, cache_dir: cache/llm}
+label_policy: {strict_location_negative: true}   # PREREG D1: 0 = "not at home" only with another location label

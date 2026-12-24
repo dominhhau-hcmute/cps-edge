@@ -1,0 +1,27 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F2-03
+family: F2
+split: dev
+provisional: true
+card_en: My supervisor may see my location on working days but never on my days off.
+card_vi: Quản lý được xem vị trí của tôi vào ngày làm việc nhưng không bao giờ vào ngày nghỉ.
+attributes_needed:
+- dayType
+- role
+notes: phrased with a prohibition
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: eq
+    args:
+    - dayType
+    - work

@@ -1,0 +1,64 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F5-08
+family: F5
+split: test
+provisional: true
+card_en: Supervisor and customers may see my location on working days 08:00-18:00; no one may ever see it at home.
+card_vi: Quản lý và khách hàng được xem vị trí ngày làm việc 08:00–18:00; không ai được xem khi tôi ở nhà.
+attributes_needed:
+- atHome
+- dayType
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 480 && context.minute < 1080 };
+
+  permit (
+    principal in Role::"customer",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 480 && context.minute < 1080 };
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.atHome };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  - customer
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1080
+- effect: forbid
+  roles: null
+  when:
+    op: 'true'
+    args:
+    - atHome

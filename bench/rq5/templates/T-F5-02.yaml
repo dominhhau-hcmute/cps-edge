@@ -1,0 +1,51 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F5-02
+family: F5
+split: train
+provisional: true
+card_en: Supervisor and HR may see my location at any time; no one may see it between 22:00 and 06:00.
+card_vi: Quản lý và nhân sự được xem vị trí mọi lúc; không ai được xem từ 22:00 đến 06:00.
+attributes_needed:
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  );
+
+  permit (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  );
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.minute >= 1320 || context.minute < 360 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  - hr
+  when: null
+- effect: forbid
+  roles: null
+  when:
+    op: or
+    args:
+    - op: cmp
+      args:
+      - minute
+      - '>='
+      - 1320
+    - op: cmp
+      args:
+      - minute
+      - <
+      - 360

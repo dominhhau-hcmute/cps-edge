@@ -1,0 +1,15 @@
+# Pilot owners, PREREG D3. One owner per line; lines starting with # are comments.
+# rule: included==1 and n_days>=7 and n_cal_protected>=200; n=10; numpy default_rng(20261106).choice over the sorted eligible list
+# eligible: 35 of 60 owners
+# owners.csv sha256: 61ece43dfc8889e8ccc2c6875e831bbe2e056ee5d7cd8e051a59d40ed1cb878a
+# drawn: 2026-11-14T06:20:00Z
+es_0e6184e1
+es_136562b6
+es_1dbb0f6f
+es_2c32c23e
+es_40e170a7
+es_78a91a4e
+es_797d145f
+es_9dc38d04
+es_a76a5af5
+es_b09e373f

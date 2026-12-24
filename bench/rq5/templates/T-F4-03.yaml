@@ -1,0 +1,41 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F4-03
+family: F4
+split: dev
+provisional: true
+card_en: My supervisor may see my location on working days; at home only if I am on call.
+card_vi: Quản lý được xem vị trí ngày làm việc; khi tôi ở nhà thì chỉ khi tôi đang trực.
+attributes_needed:
+- atHome
+- dayType
+- onCall
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && ((!context.atHome) || context.onCall) };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: or
+      args:
+      - op: not
+        args:
+        - op: 'true'
+          args:
+          - atHome
+      - op: 'true'
+        args:
+        - onCall

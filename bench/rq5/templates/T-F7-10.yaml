@@ -1,0 +1,51 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F7-10
+family: F7
+split: test
+provisional: true
+card_en: Customers may see my location only at the moment they ask during 09:00-17:00 viewing time, and only records from
+  the same hours.
+card_vi: Khách hàng chỉ được xem vị trí khi họ hỏi trong giờ xem 09:00–17:00, và chỉ bản ghi trong cùng khung giờ đó.
+attributes_needed:
+- accessMinute
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"customer",
+    action == Action::"read",
+    resource
+  )
+  when { context.minute >= 540 && context.minute < 1020 && context.accessMinute >= 540 && context.accessMinute < 1020 };
+semantics:
+- effect: permit
+  roles:
+  - customer
+  when:
+    op: and
+    args:
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 540
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - accessMinute
+        - '>='
+        - 540
+      - op: cmp
+        args:
+        - accessMinute
+        - <
+        - 1020

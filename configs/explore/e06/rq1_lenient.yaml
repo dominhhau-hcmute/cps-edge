@@ -1,0 +1,18 @@
+# E06b (exploratory, optional): copy of configs/rq1/confirm.yaml; changed: stage, arms, workloads, data_root,
+# stores.records, out_dir; arm_methods / arm_stores removed. Requests unchanged; scoring labels are lenient.
+rq: rq1
+stage: explore-e06b
+datasets: [extrasensory]
+protected_attribute: atHome
+owners_file: configs/confirm_owners.txt
+policy: gold                     # gold templates G-01..G-06 (bench/templates), frozen
+method: aci                      # frozen sets = data/annotations/aci (PREREG D4)
+arms: [FROZEN]
+workloads: [W1, W3a]
+outages: {W3c: adversarial, default: none}
+owner_answers: none              # RQ1 isolates the evidence layer: withheld records expire
+mode: in_process
+stores: {records: store/explore/records_aci_lenient.sqlite, policies: store/policy.sqlite}
+data_root: data_lenient
+workloads_dir: data/workloads_confirm      # pilot keeps data/workloads (assignment.csv is rewritten per build)
+out_dir: results/explore/e06/rq1_lenient

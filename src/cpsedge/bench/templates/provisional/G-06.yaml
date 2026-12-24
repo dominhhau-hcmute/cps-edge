@@ -1,0 +1,24 @@
+id: G-06
+family: F7
+split: test
+provisional: true
+card: "Supervisor may see location on working days 08:00-17:00, but only when the request itself is made between 08:00 and 18:00; on days off only when on call; never at home."
+attributes_needed: [dayType, minute, onCall, atHome, accessMinute]
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when {
+    ((context.dayType == "work" && context.minute >= 480 && context.minute <= 1020)
+     || (context.dayType == "off" && context.onCall))
+    && context.accessMinute >= 480 && context.accessMinute < 1080
+  };
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.atHome };

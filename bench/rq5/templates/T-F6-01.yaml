@@ -1,0 +1,71 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F6-01
+family: F6
+split: train
+provisional: true
+card_en: My supervisor may see my location on working days 08:00-17:00; HR only on working days 09:00-12:00.
+card_vi: Quản lý được xem vị trí ngày làm việc 08:00–17:00; nhân sự chỉ ngày làm việc 09:00–12:00.
+attributes_needed:
+- dayType
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+
+  permit (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 540 && context.minute < 720 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020
+- effect: permit
+  roles:
+  - hr
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 540
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 720

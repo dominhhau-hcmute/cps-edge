@@ -1,0 +1,40 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F2-09
+family: F2
+split: test
+provisional: true
+card_en: Any role in my company may see my location on working days from 09:00 to 17:00.
+card_vi: Mọi vai trò trong công ty được xem vị trí của tôi ngày làm việc từ 09:00 đến 17:00.
+attributes_needed:
+- dayType
+- minute
+notes: ''
+cedar: |
+  permit (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 540 && context.minute < 1020 };
+semantics:
+- effect: permit
+  roles: null
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 540
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020

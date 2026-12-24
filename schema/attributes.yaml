@@ -1,0 +1,9 @@
+attributes:
+  role:     {scope: access, type: enum, domain: [supervisor, customer, hr]}
+  dayType:  {scope: record, type: enum, domain: [work, off]}
+  minute:   {scope: record, type: int,  domain: [0, 1439]}        # local minute of the record
+  onCall:   {scope: record, type: bool}
+  atHome:   {scope: record, type: bool, estimated: true}          # predicted on the device
+  accessMinute: {scope: access, type: int, domain: [0, 1439]}     # local minute of the request (F7 family)
+protected_values:
+  - {attr: atHome, value: true}     # unconditionally forbidden for the consumers listed in the owner's policy

@@ -1,0 +1,32 @@
+# RQ3 CONFIRMATORY run (spec 08 RQ3 row; PREREG v1.0 §4). Frozen in configs/FROZEN.sha256.
+# Same design as configs/rq3/pilot.yaml for the main grid and extra cells; owners = 35 confirmatory owners.
+rq: rq3
+stage: confirm
+protected_attribute: atHome
+owners_file: configs/confirm_owners.txt
+policy: gold
+method: aci                        # PREREG D4
+arms: [FROZEN, KLEENE, PARTIAL, BDD, FRESH-VETO, THR-TUNED, GEOFENCE, GEOFENCE-CP]
+arm_methods: {THR-TUNED: threshold, GEOFENCE: geofence_a50, GEOFENCE-CP: mondrian_geo}
+arm_stores: {threshold: store/records_threshold.sqlite, geofence_a50: store/records_geofence_a50.sqlite, mondrian_geo: store/records_mondrian_geo.sqlite}
+workload: W2
+acq: [ALL, MIN, COST]              # main grid: every arm x every strategy, unlimited budget, eta_test 0
+budgets: [5, 2]                    # extra cells: FROZEN x COST with B_max per owner-day (B = inf is the main grid)
+eta_test: [0.05, 0.10]             # extra cells: FROZEN x COST stress test (eta_test = 0 is the main grid)
+outages: burst
+owner: {p_answer: [0.7, 0.1, 0.2], delay_median_s: 600, delay_sigma: 1.0}
+theta_s: 3600
+# Leak-utility curves (H3: return at matched leak). Read by the curve runner; the main run ignores this block.
+#  - eps_true: epsilon of the protected class (atHome = true) for FROZEN (aci) and GEOFENCE-CP (mondrian_geo);
+#    eps_false stays at common.yaml (0.05). One calibration per value.
+#  - tau: THR-TUNED thresholds (the full grid of X8), FROZEN x COST equivalent cell.
+curves:
+  acq: COST
+  eps_true: [0.005, 0.01, 0.02, 0.05]
+  eps_arms: [FROZEN, GEOFENCE-CP]
+  tau: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99]
+  tau_arms: [THR-TUNED]
+stores: {records: store/records.sqlite, policies: store/policy.sqlite}
+data_root: data
+workloads_dir: data/workloads_confirm      # pilot keeps data/workloads (assignment.csv is rewritten per build)
+out_dir: results/rq3_confirm

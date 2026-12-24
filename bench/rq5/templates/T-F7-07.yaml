@@ -1,0 +1,52 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F7-07
+family: F7
+split: test
+provisional: true
+card_en: My supervisor may see records made at night (22:00-06:00) only while viewing during the night as well. Records made
+  during the day may not be seen.
+card_vi: Quản lý chỉ được xem bản ghi tạo ban đêm (22:00–06:00) khi xem cũng vào ban đêm. Bản ghi ban ngày thì không được
+  xem.
+attributes_needed:
+- accessMinute
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { (context.minute >= 1320 || context.minute < 360) && (context.accessMinute >= 1320 || context.accessMinute < 360) };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: or
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 1320
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 360
+    - op: or
+      args:
+      - op: cmp
+        args:
+        - accessMinute
+        - '>='
+        - 1320
+      - op: cmp
+        args:
+        - accessMinute
+        - <
+        - 360

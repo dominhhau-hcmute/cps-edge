@@ -1,0 +1,42 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F7-05
+family: F7
+split: test
+provisional: true
+card_en: HR may review my location only in the morning, 09:00-12:00 viewing time, and only records from working days.
+card_vi: Nhân sự chỉ được xem lại vị trí vào buổi sáng, giờ xem 09:00–12:00, và chỉ bản ghi ngày làm việc.
+attributes_needed:
+- accessMinute
+- dayType
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.accessMinute >= 540 && context.accessMinute < 720 };
+semantics:
+- effect: permit
+  roles:
+  - hr
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - accessMinute
+        - '>='
+        - 540
+      - op: cmp
+        args:
+        - accessMinute
+        - <
+        - 720

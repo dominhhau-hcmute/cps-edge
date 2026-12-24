@@ -1,0 +1,8 @@
+# Enterprise mandatory rules M_j (spec 05 §M12 step 4). Cedar `forbid` only.
+# M = OR of all rules (M = F when the list is empty). A grant never overrides M.
+# Examples (running example of spec 09 §9.1, NOT active in the experiments):
+#   - id: hr_never
+#     cedar: 'forbid (principal in Role::"hr", action == Action::"read", resource);'
+#   - id: night
+#     cedar: 'forbid (principal, action == Action::"read", resource) when { context.minute < 300 };'
+mandatory: []

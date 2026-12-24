@@ -1,0 +1,42 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F7-02
+family: F7
+split: train
+provisional: true
+card_en: My supervisor may see records made on working days 08:00-17:00, at any viewing time.
+card_vi: Quản lý được xem bản ghi tạo vào ngày làm việc 08:00–17:00, xem lúc nào cũng được.
+attributes_needed:
+- dayType
+- minute
+- role
+notes: 'control: record time only'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020

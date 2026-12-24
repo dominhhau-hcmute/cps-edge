@@ -1,0 +1,54 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F5-04
+family: F5
+split: dev
+provisional: true
+card_en: Anyone in the company may see my location on working days 08:00-17:00, but never on days off.
+card_vi: Bất kỳ ai trong công ty được xem vị trí ngày làm việc 08:00–17:00, nhưng không bao giờ vào ngày nghỉ.
+attributes_needed:
+- dayType
+- minute
+notes: ''
+cedar: |
+  permit (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "off" };
+semantics:
+- effect: permit
+  roles: null
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020
+- effect: forbid
+  roles: null
+  when:
+    op: eq
+    args:
+    - dayType
+    - 'off'

@@ -1,0 +1,57 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F3-03
+family: F3
+split: dev
+provisional: true
+card_en: My supervisor may see my location whenever I am on call, and otherwise on working days 09:00-17:00.
+card_vi: Quản lý được xem vị trí bất cứ khi nào tôi trực; ngoài ra vào ngày làm việc 09:00–17:00.
+attributes_needed:
+- dayType
+- minute
+- onCall
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.onCall };
+
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 540 && context.minute < 1020 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: 'true'
+    args:
+    - onCall
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 540
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020

@@ -1,0 +1,438 @@
+[
+  {
+    "row": "Conformal ranks: home k, not-home k, n=50 eps=0.01 -> +inf",
+    "got": [
+      396,
+      1520,
+      51,
+      true
+    ],
+    "expected": [
+      396,
+      1520,
+      51,
+      true
+    ],
+    "ok": true
+  },
+  {
+    "row": "Prediction sets with q_hat=(0.93, 0.80)",
+    "got": [
+      [
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        true
+      ],
+      [
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        true
+      ]
+    ],
+    "expected": [
+      [
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        true
+      ],
+      [
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        true
+      ]
+    ],
+    "ok": true
+  },
+  {
+    "row": "q_A FROZEN: counts / keys / Kleene-decided keys / Z3 calls / leaked",
+    "got": [
+      {
+        "release": 290,
+        "redact": 45,
+        "withhold": 25
+      },
+      3,
+      2,
+      2,
+      0
+    ],
+    "expected": [
+      {
+        "release": 290,
+        "redact": 45,
+        "withhold": 25
+      },
+      3,
+      2,
+      2,
+      0
+    ],
+    "ok": true
+  },
+  {
+    "row": "q_A FROZEN: segments",
+    "got": [
+      [
+        "09:00",
+        "10:00",
+        "release"
+      ],
+      [
+        "10:00",
+        "10:45",
+        "redact"
+      ],
+      [
+        "10:45",
+        "11:10",
+        "withhold"
+      ],
+      [
+        "11:10",
+        "15:00",
+        "release"
+      ]
+    ],
+    "expected": [
+      [
+        "09:00",
+        "10:00",
+        "release"
+      ],
+      [
+        "10:00",
+        "10:45",
+        "redact"
+      ],
+      [
+        "10:45",
+        "11:10",
+        "withhold"
+      ],
+      [
+        "11:10",
+        "15:00",
+        "release"
+      ]
+    ],
+    "ok": true
+  },
+  {
+    "row": "q_A deciding sets of the uncertain key",
+    "got": [
+      [
+        "atHome"
+      ]
+    ],
+    "expected": [
+      [
+        "atHome"
+      ]
+    ],
+    "ok": true
+  },
+  {
+    "row": "q_A after testimony 'home until 11:00': counts / leaked",
+    "got": [
+      {
+        "release": 300,
+        "redact": 60,
+        "withhold": 0
+      },
+      0
+    ],
+    "expected": [
+      {
+        "release": 300,
+        "redact": 60,
+        "withhold": 0
+      },
+      0
+    ],
+    "ok": true
+  },
+  {
+    "row": "q_A REQ: released / leaked",
+    "got": [
+      360,
+      60
+    ],
+    "expected": [
+      360,
+      60
+    ],
+    "ok": true
+  },
+  {
+    "row": "q_A ARGMAX: allow / deny / leaked",
+    "got": [
+      315,
+      45,
+      15
+    ],
+    "expected": [
+      315,
+      45,
+      15
+    ],
+    "ok": true
+  },
+  {
+    "row": "q_A ARGMAX-X (exact on arg-max evidence): allow / deny",
+    "got": [
+      315,
+      45
+    ],
+    "expected": [
+      315,
+      45
+    ],
+    "ok": true
+  },
+  {
+    "row": "q_B FROZEN (roster down): counts / Kleene / deciding sets",
+    "got": [
+      {
+        "release": 0,
+        "redact": 0,
+        "withhold": 60
+      },
+      "U",
+      [
+        [
+          "onCall"
+        ]
+      ]
+    ],
+    "expected": [
+      {
+        "release": 0,
+        "redact": 0,
+        "withhold": 60
+      },
+      "U",
+      [
+        [
+          "onCall"
+        ]
+      ]
+    ],
+    "ok": true
+  },
+  {
+    "row": "q_B after roster retry onCall=True",
+    "got": 60,
+    "expected": 60,
+    "ok": true
+  },
+  {
+    "row": "q_B after roster retry onCall=False",
+    "got": 60,
+    "expected": 60,
+    "ok": true
+  },
+  {
+    "row": "q_B ARGMAX: deny",
+    "got": 60,
+    "expected": 60,
+    "ok": true
+  },
+  {
+    "row": "q_C: FROZEN released / KLEENE withheld / ARGMAX denied",
+    "got": [
+      60,
+      60,
+      60
+    ],
+    "expected": [
+      60,
+      60,
+      60
+    ],
+    "ok": true
+  },
+  {
+    "row": "q_D (customer): FROZEN redacted / ARGMAX denied",
+    "got": [
+      360,
+      360
+    ],
+    "expected": [
+      360,
+      360
+    ],
+    "ok": true
+  },
+  {
+    "row": "v2 = v1 + 'not 12:00-13:00': narrowing / q_A rerun counts",
+    "got": [
+      true,
+      {
+        "release": 240,
+        "redact": 120,
+        "withhold": 0
+      }
+    ],
+    "expected": [
+      true,
+      {
+        "release": 240,
+        "redact": 120,
+        "withhold": 0
+      }
+    ],
+    "ok": true
+  },
+  {
+    "row": "v3 = v2 + 'days off 09:00-12:00': expansion / witness 716 / Saturday 10:00 record under v3 AND v1",
+    "got": [
+      true,
+      true,
+      "redact"
+    ],
+    "expected": [
+      true,
+      true,
+      "redact"
+    ],
+    "ok": true
+  },
+  {
+    "row": "[10:00, 11:00) repeated 100 times: distinct results / leaked",
+    "got": [
+      1,
+      0
+    ],
+    "expected": [
+      1,
+      0
+    ],
+    "ok": true
+  },
+  {
+    "row": "Bound illustration |P*|=1500: expected <= 15 (eps .01), <= 1.5 (eps .001)",
+    "got": [
+      15.0,
+      1.5
+    ],
+    "expected": [
+      15.0,
+      1.5
+    ],
+    "ok": true
+  },
+  {
+    "row": "Mandatory: HR 10:00 / HR 10:00 with grant / Binh 10:00 / Binh 03:00 / Binh at home with grant",
+    "got": [
+      "redact",
+      "redact",
+      "release",
+      "redact",
+      "release"
+    ],
+    "expected": [
+      "redact",
+      "redact",
+      "release",
+      "redact",
+      "release"
+    ],
+    "ok": true
+  },
+  {
+    "row": "Conflict at 10:20: intersection empty / q_A rerun counts",
+    "got": [
+      true,
+      {
+        "release": 290,
+        "redact": 45,
+        "withhold": 25
+      }
+    ],
+    "expected": [
+      true,
+      {
+        "release": 290,
+        "redact": 45,
+        "withhold": 25
+      }
+    ],
+    "ok": true
+  },
+  {
+    "row": "FRESH-VETO on q_A: release->withhold / anything->release / released subset of FROZEN",
+    "got": [
+      30,
+      0,
+      true
+    ],
+    "expected": [
+      30,
+      0,
+      true
+    ],
+    "ok": true
+  },
+  {
+    "row": "K links home<->b, b={false}, Gamma_home={T,F}, policy 'not home': released",
+    "got": true,
+    "expected": true,
+    "ok": true
+  },
+  {
+    "row": "H_all / P_gold / P_robust (policy onCall AND not home)",
+    "got": [
+      3,
+      2,
+      1
+    ],
+    "expected": [
+      3,
+      2,
+      1
+    ],
+    "ok": true
+  },
+  {
+    "row": "cedarpy ARGMAX equals the Cedar-like emulation on q_A, q_B, q_C, q_D",
+    "got": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "expected": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "ok": true
+  },
+  {
+    "row": "cedarpy equals classical phi1 on the bounded grid",
+    "got": true,
+    "expected": true,
+    "ok": true
+  }
+]

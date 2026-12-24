@@ -1,0 +1,48 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F3-04
+family: F3
+split: dev
+provisional: true
+card_en: My supervisor may see my location on working days, but not before 07:00 or after 20:00 unless I am on call.
+card_vi: Quản lý được xem vị trí ngày làm việc, nhưng không trước 07:00 hoặc sau 20:00 trừ khi tôi trực.
+attributes_needed:
+- dayType
+- minute
+- onCall
+- role
+notes: '''after 20:00'' = 20:00 or later (convention C3): 20:00 itself forbidden'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && ((context.minute >= 420 && context.minute < 1200) || context.onCall) };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: or
+      args:
+      - op: and
+        args:
+        - op: cmp
+          args:
+          - minute
+          - '>='
+          - 420
+        - op: cmp
+          args:
+          - minute
+          - <
+          - 1200
+      - op: 'true'
+        args:
+        - onCall

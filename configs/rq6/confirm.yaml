@@ -1,0 +1,33 @@
+# RQ6 CONFIRMATORY run (spec 08 §M18.4 RQ6 row; PREREG v1.0 §4 RQ6, H6). Frozen as ADDENDUM A6
+# (configs/PREREG_RQ6_addendum.md, scripts/freeze.py --addendum rq6). Thresholds fixed 2026-12-01.
+rq: rq6
+stage: confirm
+client: http                         # S1-S13 and latency through the FastAPI app (TestClient); "core" without FastAPI
+security: true                       # S1-S13 on the running example -> security.csv (key rq6.sec.pass)
+latency:
+  world_dir: C:/cpsedge_data/rq6_worlds   # synthetic SQLite worlds, ~5 GB; outside OneDrive (not results, not git)
+  source:                            # chosen 2026-11-28: copies of the real frozen sets of the confirmatory owners
+    kind: extrasensory_clone
+    owners_file: configs/confirm_owners.txt
+    annotations_dir: data/annotations/aci
+    owners_csv: results/data/owners.csv
+    gap_fill_min: 10                 # base sampling gaps <= 10 min filled with the previous set; longer gaps kept
+  loads: [50, 200, 1000]             # owners in the store (W2-style load)
+  days: 8                            # one record per minute; 8 days so that 7 d intervals fit
+  intervals: ["15m", "1h", "24h", "7d"]
+  rules: [2, 8, 32]                  # rules per owner policy (n - 1 permit windows + forbid atHome)
+  arms: [FROZEN, FRESH-VETO, BDD]
+  requests_per_cell: 200
+  seed: 20261106
+phone:
+  field_db: store/field.sqlite       # app v0.4 perf rows -> phone.csv (no coordinates)
+  min_minutes: 1440                  # a real-phone measurement needs at least one day of per-minute rows
+h6:
+  # Primary: FROZEN, interval 24h, client http; H6 (service) holds if the p95 of e2e_ms is <= p95_ms_24h in EVERY
+  # (load, rules) cell. Device: holds if the median ms per minute <= phone_ms_per_min and the peak PSS <= phone_peak_mb
+  # on every measured phone, with M6 parity OK. Without a real-phone measurement the "on-device" claim is removed.
+  primary: {arm: FROZEN, interval: "24h"}
+  p95_ms_24h: 1000                   # 1 s response limit for uninterrupted flow (Nielsen 1993, ch. 5)
+  phone_ms_per_min: 600              # 1 % of the 60 s sampling period of the app
+  phone_peak_mb: 128                 # whole-app PSS; the smallest Android heap class of current phones
+out_dir: results/rq6_confirm

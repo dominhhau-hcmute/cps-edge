@@ -1,0 +1,50 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F4-07
+family: F4
+split: test
+provisional: true
+card_en: My supervisor may see my location on days off when I am out of the house, 10:00-18:00.
+card_vi: Quản lý được xem vị trí ngày nghỉ khi tôi ra khỏi nhà, 10:00–18:00.
+attributes_needed:
+- atHome
+- dayType
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "off" && (!context.atHome) && context.minute >= 600 && context.minute < 1080 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: and
+      args:
+      - op: eq
+        args:
+        - dayType
+        - 'off'
+      - op: not
+        args:
+        - op: 'true'
+          args:
+          - atHome
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 600
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1080

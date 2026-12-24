@@ -1,0 +1,104 @@
+{
+ "annotate:A": {
+  "at": "2026-12-08T03:13:50.466Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "annotate:B": {
+  "at": "2026-12-14T16:36:49.901Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "annotate:PI": {
+  "at": null,
+  "participate": true,
+  "publish": true,
+  "text": "PI adjudication"
+ },
+ "filter:K1": {
+  "at": "2026-12-16T03:38:24.983Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "filter:K2": {
+  "at": "2026-12-16T02:57:20.236Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W01": {
+  "at": "2026-12-14T15:43:01.650Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W02": {
+  "at": "2026-12-09T06:55:56.919Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W03": {
+  "at": "2026-12-10T14:52:45.752Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W04": {
+  "at": "2026-12-09T15:53:01.596Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W05": {
+  "at": "2026-12-09T17:14:57.393Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W06": {
+  "at": "2026-12-09T06:53:02.389Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W07": {
+  "at": "2026-12-13T06:28:06.272Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W08": {
+  "at": "2026-12-13T14:12:12.940Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W09": {
+  "at": "2026-12-08T13:16:57.251Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W10": {
+  "at": "2026-12-08T13:20:29.707Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W11": {
+  "at": "2026-12-08T12:52:48.833Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ },
+ "write:W12": {
+  "at": "2026-12-08T09:25:53.707Z",
+  "participate": true,
+  "publish": true,
+  "text": "rq5-consent-v1"
+ }
+}

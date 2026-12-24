@@ -1,0 +1,51 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F3-08
+family: F3
+split: test
+provisional: true
+card_en: 'My supervisor may see my location on working days, except around midnight: before 00:30 and from 23:30 on.'
+card_vi: 'Quản lý được xem vị trí ngày làm việc, trừ khoảng quanh nửa đêm: trước 00:30 và từ 23:30 trở đi.'
+attributes_needed:
+- dayType
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" };
+
+  forbid (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.minute < 30 || context.minute >= 1410 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: eq
+    args:
+    - dayType
+    - work
+- effect: forbid
+  roles:
+  - supervisor
+  when:
+    op: or
+    args:
+    - op: cmp
+      args:
+      - minute
+      - <
+      - 30
+    - op: cmp
+      args:
+      - minute
+      - '>='
+      - 1410

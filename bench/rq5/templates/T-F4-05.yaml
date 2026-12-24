@@ -1,0 +1,34 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F4-05
+family: F4
+split: test
+provisional: true
+card_en: HR may see my location only when I am on call and not at home.
+card_vi: Nhân sự chỉ được xem vị trí khi tôi đang trực và không ở nhà.
+attributes_needed:
+- atHome
+- onCall
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  )
+  when { context.onCall && (!context.atHome) };
+semantics:
+- effect: permit
+  roles:
+  - hr
+  when:
+    op: and
+    args:
+    - op: 'true'
+      args:
+      - onCall
+    - op: not
+      args:
+      - op: 'true'
+        args:
+        - atHome

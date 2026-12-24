@@ -1,0 +1,49 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F8-04
+family: F8
+split: dev
+provisional: true
+card_en: HR may see my location on weekdays.
+card_vi: Nhân sự được xem vị trí của tôi vào ngày thường.
+attributes_needed:
+- dayType
+- minute
+- role
+notes: 'ambiguous: one gold per interpretation'
+cedar: |
+  permit (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" };
+semantics:
+- effect: permit
+  roles:
+  - hr
+  when:
+    op: eq
+    args:
+    - dayType
+    - work
+interpretations:
+- id: T-F8-04-A
+  reading_en: working days (dayType = work)
+  reading_vi: ngày làm việc
+  cedar: |
+    permit (
+      principal in Role::"hr",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "work" };
+- id: T-F8-04-B
+  reading_en: any day except days off, but only office hours 08:00-17:00
+  reading_vi: ngày làm việc, chỉ giờ hành chính
+  cedar: |
+    permit (
+      principal in Role::"hr",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };

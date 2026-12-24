@@ -1,0 +1,3023 @@
+{
+ "adjudicated_by": "PI",
+ "policies": {
+  "T-F1-01": {
+   "template": "T-F1-01",
+   "family": "F1",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F1-01.cedar"
+  },
+  "T-F1-02": {
+   "template": "T-F1-02",
+   "family": "F1",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "07:30",
+       "to": "16:30",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F1-02.cedar"
+  },
+  "T-F1-03": {
+   "template": "T-F1-03",
+   "family": "F1",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "09:00",
+       "to": "18:00",
+       "incl": true
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F1-03.cedar"
+  },
+  "T-F1-04": {
+   "template": "T-F1-04",
+   "family": "F1",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "06:00",
+       "to": "14:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F1-04.cedar"
+  },
+  "T-F1-05": {
+   "template": "T-F1-05",
+   "family": "F1",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "14:00",
+       "to": "22:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F1-05.cedar"
+  },
+  "T-F1-06": {
+   "template": "T-F1-06",
+   "family": "F1",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "22:00",
+       "to": "06:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F1-06.cedar"
+  },
+  "T-F1-07": {
+   "template": "T-F1-07",
+   "family": "F1",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:30",
+       "to": "12:00",
+       "incl": true
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F1-07.cedar"
+  },
+  "T-F1-08": {
+   "template": "T-F1-08",
+   "family": "F1",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "12:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "13:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F1-08.cedar"
+  },
+  "T-F1-09": {
+   "template": "T-F1-09",
+   "family": "F1",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "00:00",
+       "to": "10:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F1-09.cedar"
+  },
+  "T-F1-10": {
+   "template": "T-F1-10",
+   "family": "F1",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "18:00",
+       "to": "00:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F1-10.cedar"
+  },
+  "T-F2-01": {
+   "template": "T-F2-01",
+   "family": "F2",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F2-01.cedar"
+  },
+  "T-F2-02": {
+   "template": "T-F2-02",
+   "family": "F2",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F2-02.cedar"
+  },
+  "T-F2-03": {
+   "template": "T-F2-03",
+   "family": "F2",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F2-03.cedar"
+  },
+  "T-F2-04": {
+   "template": "T-F2-04",
+   "family": "F2",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "off",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "10:00",
+       "to": "16:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F2-04.cedar"
+  },
+  "T-F2-05": {
+   "template": "T-F2-05",
+   "family": "F2",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "07:00",
+       "to": "19:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "off",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "09:00",
+       "to": "12:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F2-05.cedar"
+  },
+  "T-F2-06": {
+   "template": "T-F2-06",
+   "family": "F2",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "off",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F2-06.cedar"
+  },
+  "T-F2-07": {
+   "template": "T-F2-07",
+   "family": "F2",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "00:00",
+       "to": "17:30",
+       "incl": true
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F2-07.cedar"
+  },
+  "T-F2-08": {
+   "template": "T-F2-08",
+   "family": "F2",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "12:00",
+       "to": "00:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F2-08.cedar"
+  },
+  "T-F2-09": {
+   "template": "T-F2-09",
+   "family": "F2",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "09:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F2-09.cedar"
+  },
+  "T-F2-10": {
+   "template": "T-F2-10",
+   "family": "F2",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "06:00",
+       "to": "00:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F2-10.cedar"
+  },
+  "T-F3-01": {
+   "template": "T-F3-01",
+   "family": "F3",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "12:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "13:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F3-01.cedar"
+  },
+  "T-F3-02": {
+   "template": "T-F3-02",
+   "family": "F3",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "off",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F3-02.cedar"
+  },
+  "T-F3-03": {
+   "template": "T-F3-03",
+   "family": "F3",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "09:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F3-03.cedar"
+  },
+  "T-F3-04": {
+   "template": "T-F3-04",
+   "family": "F3",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "07:00",
+       "to": "20:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F3-04.cedar"
+  },
+  "T-F3-05": {
+   "template": "T-F3-05",
+   "family": "F3",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "off",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F3-05.cedar"
+  },
+  "T-F3-06": {
+   "template": "T-F3-06",
+   "family": "F3",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "18:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "no",
+     "home": "any",
+     "rec": [
+      {
+       "from": "17:00",
+       "to": "18:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F3-06.cedar"
+  },
+  "T-F3-07": {
+   "template": "T-F3-07",
+   "family": "F3",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "off",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "yes",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F3-07.cedar"
+  },
+  "T-F3-08": {
+   "template": "T-F3-08",
+   "family": "F3",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "00:00",
+       "to": "00:30",
+       "incl": false
+      },
+      {
+       "from": "23:30",
+       "to": "24:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F3-08.cedar"
+  },
+  "T-F3-09": {
+   "template": "T-F3-09",
+   "family": "F3",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "09:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "off",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "20:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F3-09.cedar"
+  },
+  "T-F3-10": {
+   "template": "T-F3-10",
+   "family": "F3",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "10:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "10:00",
+       "to": "10:15",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "10:15",
+       "to": "15:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "15:00",
+       "to": "15:15",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "15:15",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F3-10.cedar"
+  },
+  "T-F4-01": {
+   "template": "T-F4-01",
+   "family": "F4",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "yes",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F4-01.cedar"
+  },
+  "T-F4-02": {
+   "template": "T-F4-02",
+   "family": "F4",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "no",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F4-02.cedar"
+  },
+  "T-F4-03": {
+   "template": "T-F4-03",
+   "family": "F4",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "no",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F4-03.cedar"
+  },
+  "T-F4-04": {
+   "template": "T-F4-04",
+   "family": "F4",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "no",
+     "rec": [
+      {
+       "from": "07:00",
+       "to": "21:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F4-04.cedar"
+  },
+  "T-F4-05": {
+   "template": "T-F4-05",
+   "family": "F4",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "any",
+     "oncall": "yes",
+     "home": "no",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F4-05.cedar"
+  },
+  "T-F4-06": {
+   "template": "T-F4-06",
+   "family": "F4",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "00:00",
+       "to": "12:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "no",
+     "rec": [
+      {
+       "from": "12:00",
+       "to": "13:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "13:00",
+       "to": "24:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F4-06.cedar"
+  },
+  "T-F4-07": {
+   "template": "T-F4-07",
+   "family": "F4",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "off",
+     "oncall": "any",
+     "home": "no",
+     "rec": [
+      {
+       "from": "10:00",
+       "to": "18:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F4-07.cedar"
+  },
+  "T-F4-08": {
+   "template": "T-F4-08",
+   "family": "F4",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "no",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "any",
+     "oncall": "any",
+     "home": "yes",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F4-08.cedar"
+  },
+  "T-F4-09": {
+   "template": "T-F4-09",
+   "family": "F4",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "yes",
+     "home": "no",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F4-09.cedar"
+  },
+  "T-F4-10": {
+   "template": "T-F4-10",
+   "family": "F4",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "customer"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "no",
+     "rec": [
+      {
+       "from": "09:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F4-10.cedar"
+  },
+  "T-F5-01": {
+   "template": "T-F5-01",
+   "family": "F5",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "any",
+     "oncall": "any",
+     "home": "yes",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F5-01.cedar"
+  },
+  "T-F5-02": {
+   "template": "T-F5-02",
+   "family": "F5",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor",
+      "hr"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "22:00",
+       "to": "06:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F5-02.cedar"
+  },
+  "T-F5-03": {
+   "template": "T-F5-03",
+   "family": "F5",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "customer"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F5-03.cedar"
+  },
+  "T-F5-04": {
+   "template": "T-F5-04",
+   "family": "F5",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "off",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F5-04.cedar"
+  },
+  "T-F5-05": {
+   "template": "T-F5-05",
+   "family": "F5",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "any",
+     "oncall": "any",
+     "home": "yes",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "12:00",
+       "to": "13:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F5-05.cedar"
+  },
+  "T-F5-06": {
+   "template": "T-F5-06",
+   "family": "F5",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "any",
+     "oncall": "any",
+     "home": "yes",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "off",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F5-06.cedar"
+  },
+  "T-F5-07": {
+   "template": "T-F5-07",
+   "family": "F5",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "00:00",
+       "to": "06:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F5-07.cedar"
+  },
+  "T-F5-08": {
+   "template": "T-F5-08",
+   "family": "F5",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "customer",
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "18:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "any",
+     "oncall": "any",
+     "home": "yes",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F5-08.cedar"
+  },
+  "T-F5-09": {
+   "template": "T-F5-09",
+   "family": "F5",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [],
+     "day": "any",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "21:00",
+       "to": "00:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F5-09.cedar"
+  },
+  "T-F5-10": {
+   "template": "T-F5-10",
+   "family": "F5",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "off",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "off",
+     "oncall": "any",
+     "home": "yes",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F5-10.cedar"
+  },
+  "T-F6-01": {
+   "template": "T-F6-01",
+   "family": "F6",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "09:00",
+       "to": "12:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F6-01.cedar"
+  },
+  "T-F6-02": {
+   "template": "T-F6-02",
+   "family": "F6",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "customer"
+     ],
+     "day": "any",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F6-02.cedar"
+  },
+  "T-F6-03": {
+   "template": "T-F6-03",
+   "family": "F6",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F6-03.cedar"
+  },
+  "T-F6-04": {
+   "template": "T-F6-04",
+   "family": "F6",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor",
+      "hr"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "customer"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F6-04.cedar"
+  },
+  "T-F6-05": {
+   "template": "T-F6-05",
+   "family": "F6",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "customer"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "10:00",
+       "to": "16:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F6-05.cedar"
+  },
+  "T-F6-06": {
+   "template": "T-F6-06",
+   "family": "F6",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "off",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F6-06.cedar"
+  },
+  "T-F6-07": {
+   "template": "T-F6-07",
+   "family": "F6",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "customer"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F6-07.cedar"
+  },
+  "T-F6-08": {
+   "template": "T-F6-08",
+   "family": "F6",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "07:00",
+       "to": "19:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "customer"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "no",
+     "rec": [
+      {
+       "from": "09:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F6-08.cedar"
+  },
+  "T-F6-09": {
+   "template": "T-F6-09",
+   "family": "F6",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F6-09.cedar"
+  },
+  "T-F6-10": {
+   "template": "T-F6-10",
+   "family": "F6",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "customer"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "yes",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "customer"
+     ],
+     "day": "any",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F6-10.cedar"
+  },
+  "T-F7-01": {
+   "template": "T-F7-01",
+   "family": "F7",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ]
+    }
+   ],
+   "file": "gold/T-F7-01.cedar"
+  },
+  "T-F7-02": {
+   "template": "T-F7-02",
+   "family": "F7",
+   "split": "train",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F7-02.cedar"
+  },
+  "T-F7-03": {
+   "template": "T-F7-03",
+   "family": "F7",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ]
+    }
+   ],
+   "file": "gold/T-F7-03.cedar"
+  },
+  "T-F7-04": {
+   "template": "T-F7-04",
+   "family": "F7",
+   "split": "dev",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": [
+      {
+       "from": "18:00",
+       "to": "24:00",
+       "incl": false
+      }
+     ]
+    }
+   ],
+   "file": "gold/T-F7-04.cedar"
+  },
+  "T-F7-05": {
+   "template": "T-F7-05",
+   "family": "F7",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": [
+      {
+       "from": "09:00",
+       "to": "12:00",
+       "incl": false
+      }
+     ]
+    }
+   ],
+   "file": "gold/T-F7-05.cedar"
+  },
+  "T-F7-06": {
+   "template": "T-F7-06",
+   "family": "F7",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "12:00",
+       "to": "13:00",
+       "incl": false
+      }
+     ],
+     "view": [
+      {
+       "from": "13:00",
+       "to": "00:00",
+       "incl": false
+      }
+     ]
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "00:00",
+       "to": "12:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "13:00",
+       "to": "00:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F7-06.cedar"
+  },
+  "T-F7-07": {
+   "template": "T-F7-07",
+   "family": "F7",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "22:00",
+       "to": "06:00",
+       "incl": false
+      }
+     ],
+     "view": [
+      {
+       "from": "22:00",
+       "to": "06:00",
+       "incl": false
+      }
+     ]
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F7-07.cedar"
+  },
+  "T-F7-08": {
+   "template": "T-F7-08",
+   "family": "F7",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": [
+      {
+       "from": "07:00",
+       "to": "19:00",
+       "incl": false
+      }
+     ]
+    },
+    {
+     "effect": "forbid",
+     "roles": [],
+     "day": "any",
+     "oncall": "any",
+     "home": "yes",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F7-08.cedar"
+  },
+  "T-F7-09": {
+   "template": "T-F7-09",
+   "family": "F7",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": [
+      {
+       "from": "00:00",
+       "to": "20:00",
+       "incl": false
+      }
+     ]
+    }
+   ],
+   "file": "gold/T-F7-09.cedar"
+  },
+  "T-F7-10": {
+   "template": "T-F7-10",
+   "family": "F7",
+   "split": "test",
+   "policy": "gold",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "customer"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "09:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": [
+      {
+       "from": "09:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ]
+    }
+   ],
+   "file": "gold/T-F7-10.cedar"
+  },
+  "T-F8-01-A": {
+   "template": "T-F8-01",
+   "family": "F8",
+   "split": "train",
+   "policy": "T-F8-01-A",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-01-A.cedar"
+  },
+  "T-F8-01-B": {
+   "template": "T-F8-01",
+   "family": "F8",
+   "split": "train",
+   "policy": "T-F8-01-B",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": true
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-01-B.cedar"
+  },
+  "T-F8-01-C": {
+   "template": "T-F8-01",
+   "family": "F8",
+   "split": "train",
+   "policy": "T-F8-01-C",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "18:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-01-C.cedar"
+  },
+  "T-F8-02-A": {
+   "template": "T-F8-02",
+   "family": "F8",
+   "split": "train",
+   "policy": "T-F8-02-A",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "06:00",
+       "to": "18:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-02-A.cedar"
+  },
+  "T-F8-02-B": {
+   "template": "T-F8-02",
+   "family": "F8",
+   "split": "train",
+   "policy": "T-F8-02-B",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-02-B.cedar"
+  },
+  "T-F8-03-A": {
+   "template": "T-F8-03",
+   "family": "F8",
+   "split": "dev",
+   "policy": "T-F8-03-A",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "no",
+     "rec": [
+      {
+       "from": "18:00",
+       "to": "22:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-03-A.cedar"
+  },
+  "T-F8-03-B": {
+   "template": "T-F8-03",
+   "family": "F8",
+   "split": "dev",
+   "policy": "T-F8-03-B",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "no",
+     "rec": [
+      {
+       "from": "17:00",
+       "to": "23:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-03-B.cedar"
+  },
+  "T-F8-04-A": {
+   "template": "T-F8-04",
+   "family": "F8",
+   "split": "dev",
+   "policy": "T-F8-04-A",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-04-A.cedar"
+  },
+  "T-F8-04-B": {
+   "template": "T-F8-04",
+   "family": "F8",
+   "split": "dev",
+   "policy": "T-F8-04-B",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "hr"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-04-B.cedar"
+  },
+  "T-F8-05-A": {
+   "template": "T-F8-05",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-05-A",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-05-A.cedar"
+  },
+  "T-F8-05-B": {
+   "template": "T-F8-05",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-05-B",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-05-B.cedar"
+  },
+  "T-F8-05-C": {
+   "template": "T-F8-05",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-05-C",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-05-C.cedar"
+  },
+  "T-F8-06-A": {
+   "template": "T-F8-06",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-06-A",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-06-A.cedar"
+  },
+  "T-F8-06-B": {
+   "template": "T-F8-06",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-06-B",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "08:00",
+       "to": "17:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-06-B.cedar"
+  },
+  "T-F8-07-A": {
+   "template": "T-F8-07",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-07-A",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [
+      {
+       "from": "06:00",
+       "to": "12:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-07-A.cedar"
+  },
+  "T-F8-07-B": {
+   "template": "T-F8-07",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-07-B",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": [
+      {
+       "from": "06:00",
+       "to": "12:00",
+       "incl": false
+      }
+     ]
+    }
+   ],
+   "file": "gold/T-F8-07-B.cedar"
+  },
+  "T-F8-08-A": {
+   "template": "T-F8-08",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-08-A",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "customer",
+      "hr"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-08-A.cedar"
+  },
+  "T-F8-08-B": {
+   "template": "T-F8-08",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-08-B",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "forbid",
+     "roles": [
+      "customer",
+      "hr"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-08-B.cedar"
+  },
+  "T-F8-09-A": {
+   "template": "T-F8-09",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-09-A",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "no",
+     "rec": [
+      {
+       "from": "00:00",
+       "to": "12:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-09-A.cedar"
+  },
+  "T-F8-09-B": {
+   "template": "T-F8-09",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-09-B",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "no",
+     "rec": [
+      {
+       "from": "00:00",
+       "to": "12:00",
+       "incl": true
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-09-B.cedar"
+  },
+  "T-F8-09-C": {
+   "template": "T-F8-09",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-09-C",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "any",
+     "oncall": "any",
+     "home": "no",
+     "rec": [
+      {
+       "from": "00:00",
+       "to": "13:00",
+       "incl": false
+      }
+     ],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-09-C.cedar"
+  },
+  "T-F8-10-A": {
+   "template": "T-F8-10",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-10-A",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "off",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "off",
+     "oncall": "any",
+     "home": "no",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-10-A.cedar"
+  },
+  "T-F8-10-B": {
+   "template": "T-F8-10",
+   "family": "F8",
+   "split": "test",
+   "policy": "T-F8-10-B",
+   "rules": [
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "work",
+     "oncall": "any",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "off",
+     "oncall": "yes",
+     "home": "any",
+     "rec": [],
+     "view": []
+    },
+    {
+     "effect": "permit",
+     "roles": [
+      "supervisor"
+     ],
+     "day": "off",
+     "oncall": "any",
+     "home": "no",
+     "rec": [],
+     "view": []
+    }
+   ],
+   "file": "gold/T-F8-10-B.cedar"
+  }
+ }
+}

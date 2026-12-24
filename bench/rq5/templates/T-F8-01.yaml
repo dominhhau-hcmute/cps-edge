@@ -1,0 +1,73 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F8-01
+family: F8
+split: train
+provisional: true
+card_en: My supervisor may see my location until 5 on working days, starting at 8.
+card_vi: Quản lý được xem vị trí ngày làm việc từ 8 giờ cho tới 5 giờ.
+attributes_needed:
+- dayType
+- minute
+- role
+notes: 'ambiguous: one gold per interpretation'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020
+interpretations:
+- id: T-F8-01-A
+  reading_en: 08:00 to 17:00, 17:00 excluded
+  reading_vi: 08:00 đến trước 17:00
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+- id: T-F8-01-B
+  reading_en: 08:00 to 17:00, 17:00 included
+  reading_vi: 08:00 đến hết 17:00
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "work" && context.minute >= 480 && context.minute <= 1020 };
+- id: T-F8-01-C
+  reading_en: 08:00 to 17:59 (until the hour of 5 is over)
+  reading_vi: 08:00 đến hết giờ 17 (17:59)
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "work" && context.minute >= 480 && context.minute < 1080 };

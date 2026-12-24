@@ -1,0 +1,17 @@
+﻿# RQ2 CONFIRMATORY run (spec 08 RQ2 row; PREREG v1.0 §4): coverage of the protected class per owner under shift.
+# ExtraSensory only. Outputs: coverage.csv (per owner, split_fallback, share of full-domain sets), backtests.csv
+# (Kupiec, Christoffersen, Holm across owners), runs.csv (run lengths of misses), meeting.csv.
+rq: rq2
+stage: confirm
+datasets: [extrasensory]
+owners_file: configs/confirm_owners.txt
+model: hgb_select                  # PREREG D2, unchanged
+methods: [marginal, mondrian, mondrian_geo, aci, rolling]
+scenarios: [chrono, early, xuser]  # xuser = leave-one-owner-out (spec 04 §M6.5; X1 safeguard)
+attributes: [atHome, inMeeting]
+eps_true: [0.005, 0.01, 0.05]      # protected class; eps_false = 0.05 (common.yaml)
+aci_gamma: 0.005                   # PREREG D4
+backtests: {kupiec: true, christoffersen: true, multiplicity: holm, alpha: 0.05}
+bootstrap: {by: owner, resamples: 2000}
+data_root: data
+out_dir: results/rq2_confirm

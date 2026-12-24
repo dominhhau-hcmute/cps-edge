@@ -1,0 +1,20 @@
+# E03 step 7 (exploratory): reference run of G-H0 BEFORE the BIND-* code change.
+# Copy of configs/rq1/confirm_home.yaml; changed: stage, arms (3 old arms only), out_dir; arm_methods/arm_stores removed.
+rq: rq1
+stage: explore-e03-home-ref
+datasets: [extrasensory]
+protected_attribute: atHome
+owners_file: configs/confirm_owners.txt
+policy: G-H0                     # bench/sensitivity/G-H0.yaml, for every owner (not gold)
+method: aci                      # frozen sets = data/annotations/aci (PREREG D4)
+arms: [FROZEN, ARGMAX-X, REQ-X]
+workloads: [W3a, W3b, W3c, W3d, W3e]
+repeats: [1, 5, 20, 100]          # W3b
+hold_fixed_on_repeat: [interval, policy_version, grants, refinements]
+outages: {W3c: adversarial, default: none}
+owner_answers: none              # RQ1 isolates the evidence layer: withheld records expire
+mode: in_process
+stores: {records: store/records.sqlite, policies: store/policy_home.sqlite}
+data_root: data
+workloads_dir: data/workloads_confirm/home
+out_dir: results/explore/e03/home_ref

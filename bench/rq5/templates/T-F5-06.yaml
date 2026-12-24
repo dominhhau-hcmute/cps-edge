@@ -1,0 +1,57 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F5-06
+family: F5
+split: test
+provisional: true
+card_en: HR may see my location on working days. HR must never see my location when I am not on call on days off, nor at home.
+card_vi: Nhân sự được xem vị trí ngày làm việc. Nhân sự không bao giờ được xem khi tôi ở nhà, hoặc vào ngày nghỉ mà tôi không
+  trực.
+attributes_needed:
+- atHome
+- dayType
+- onCall
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" };
+
+  forbid (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  )
+  when { context.atHome || (context.dayType == "off" && (!context.onCall)) };
+semantics:
+- effect: permit
+  roles:
+  - hr
+  when:
+    op: eq
+    args:
+    - dayType
+    - work
+- effect: forbid
+  roles:
+  - hr
+  when:
+    op: or
+    args:
+    - op: 'true'
+      args:
+      - atHome
+    - op: and
+      args:
+      - op: eq
+        args:
+        - dayType
+        - 'off'
+      - op: not
+        args:
+        - op: 'true'
+          args:
+          - onCall

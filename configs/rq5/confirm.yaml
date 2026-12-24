@@ -1,0 +1,36 @@
+# RQ5 CONFIRMATORY run (spec 08 RQ5 row; PREREG v1.0 §4 RQ5, paper Table 4 H5). To be frozen as an ADDENDUM
+# (configs/DEVIATIONS.md) together with bench/rq5/ and the M9 prompt, before the first confirmatory RQ5 run.
+rq: rq5
+stage: confirm
+bench: bench/rq5
+statements: bench/rq5/statements.jsonl
+gold: adjudicated                    # bench/rq5/gold.json (annotators); "draft" only for smoke tests
+splits: [template_heldout, writer_heldout]
+security_critical: forbid_or_negation   # subset label: the gold has a forbid or a negated condition
+models: ["qwen2.5:32b", "gpt-oss:20b"]
+seeds: [0, 1, 2]
+k: 5
+temperature: 0.7
+pipelines:
+  ONESHOT: {}
+  SC: {}
+  OURS:
+    strategies: [pairwise, infogain]
+    p: [0, 2, 4]
+    R: 1
+    budget: 8
+owner:
+  eta: [0.0, 0.05]                   # owner answers flipped
+  delta: 0.05                        # owner answers "unknown"
+  f8_reading: rotate                 # F8: the simulated owner holds reading A, B, ... by statement and seed
+gold_removed:                        # ablation: candidates equivalent to the gold are removed, no regeneration
+  strategy: pairwise
+  p: [0, 2, 4]
+  eta: 0.0
+# H5 (Table 4): probes reduce accepted over-permissive policies.
+# Primary cell: OURS pairwise, eta 0, p = 2 against p = 0, test splits pooled, both models and seeds pooled.
+# Refuted if the number of accepted over-permissive policies with p = 2 is not smaller than with p = 0.
+# Reported with it: exact one-sided McNemar test on the statement x model x seed pairs; p = 4; infogain; eta 0.05.
+h5:
+  primary: {strategy: pairwise, eta: 0.0, p_probe: 2, p_base: 0}
+out_dir: results/rq5_confirm

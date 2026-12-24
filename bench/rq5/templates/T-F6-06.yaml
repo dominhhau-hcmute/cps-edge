@@ -1,0 +1,47 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F6-06
+family: F6
+split: test
+provisional: true
+card_en: My supervisor may see my location when I am on call; HR when I am on call on days off.
+card_vi: Quản lý được xem vị trí khi tôi trực; nhân sự khi tôi trực vào ngày nghỉ.
+attributes_needed:
+- dayType
+- onCall
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.onCall };
+
+  permit (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  )
+  when { context.onCall && context.dayType == "off" };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: 'true'
+    args:
+    - onCall
+- effect: permit
+  roles:
+  - hr
+  when:
+    op: and
+    args:
+    - op: 'true'
+      args:
+      - onCall
+    - op: eq
+      args:
+      - dayType
+      - 'off'

@@ -1,0 +1,27 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F2-06
+family: F2
+split: test
+provisional: true
+card_en: My supervisor may see my location only on days off.
+card_vi: Quản lý chỉ được xem vị trí của tôi vào ngày nghỉ.
+attributes_needed:
+- dayType
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "off" };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: eq
+    args:
+    - dayType
+    - 'off'

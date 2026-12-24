@@ -1,0 +1,35 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F1-03
+family: F1
+split: dev
+provisional: true
+card_en: My supervisor may see my location records made from 09:00 until and including 18:00, on any day.
+card_vi: Quản lý được xem bản ghi vị trí của tôi được tạo từ 09:00 đến hết phút 18:00, vào mọi ngày.
+attributes_needed:
+- minute
+- role
+notes: end inclusive
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.minute >= 540 && context.minute <= 1080 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: cmp
+      args:
+      - minute
+      - '>='
+      - 540
+    - op: cmp
+      args:
+      - minute
+      - <=
+      - 1080

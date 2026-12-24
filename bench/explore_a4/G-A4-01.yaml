@@ -1,0 +1,27 @@
+id: G-A4-01
+family: A4
+split: explore
+provisional: true
+card: "Supervisor may see location 08:00-17:00; never on days off; never at home."
+attributes_needed: [minute, dayType, atHome]
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.minute >= 480 && context.minute <= 1020 };
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "off" };
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.atHome };

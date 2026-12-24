@@ -1,0 +1,50 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F5-05
+family: F5
+split: test
+provisional: true
+card_en: My supervisor may see my location at any time. Nobody may see where I was at home or during lunch (12:00-13:00).
+card_vi: Quản lý được xem vị trí mọi lúc. Không ai được xem khi tôi ở nhà hoặc giờ ăn trưa (12:00–13:00).
+attributes_needed:
+- atHome
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  );
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.atHome || (context.minute >= 720 && context.minute < 780) };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when: null
+- effect: forbid
+  roles: null
+  when:
+    op: or
+    args:
+    - op: 'true'
+      args:
+      - atHome
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 720
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 780

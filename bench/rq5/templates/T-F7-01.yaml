@@ -1,0 +1,36 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F7-01
+family: F7
+split: train
+provisional: true
+card_en: My supervisor may look at my location history only while they are at work themselves, 08:00-17:00 (viewing time);
+  any record.
+card_vi: Quản lý chỉ được xem lịch sử vị trí của tôi trong lúc họ đang làm việc, 08:00–17:00 (giờ xem); bản ghi nào cũng được.
+attributes_needed:
+- accessMinute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.accessMinute >= 480 && context.accessMinute < 1020 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: cmp
+      args:
+      - accessMinute
+      - '>='
+      - 480
+    - op: cmp
+      args:
+      - accessMinute
+      - <
+      - 1020

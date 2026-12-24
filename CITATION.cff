@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "CPS-Edge: code, pre-registration and experiments for \"Freeze the Evidence\""
+type: software
+version: 0.2.0
+date-released: 2026-12-24
+license: MIT
+repository-code: "https://github.com/dominhhau-hcmute/cps-edge"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25522833
+    description: "Experiment results (Zenodo)"
+authors:
+  - family-names: Do
+    given-names: Minh Hau
+    email: dominhhau@hcmute.edu.vn
+    orcid: "https://orcid.org/0009-0008-4531-101X"
+    affiliation: "Ho Chi Minh City University of Technology and Education (HCMUTE)"
+keywords:
+  - access control
+  - location privacy
+  - conformal prediction
+  - Cedar
+  - pre-registration

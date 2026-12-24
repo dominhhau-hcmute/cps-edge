@@ -1,0 +1,67 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F8-05
+family: F8
+split: test
+provisional: true
+card_en: My supervisor may see my location while I am working.
+card_vi: Quản lý được xem vị trí khi tôi đang làm việc.
+attributes_needed:
+- dayType
+- minute
+- onCall
+- role
+notes: 'ambiguous: one gold per interpretation'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: eq
+    args:
+    - dayType
+    - work
+interpretations:
+- id: T-F8-05-A
+  reading_en: working days, any hour
+  reading_vi: ngày làm việc, giờ nào cũng được
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "work" };
+- id: T-F8-05-B
+  reading_en: working days 08:00-17:00
+  reading_vi: ngày làm việc 08:00–17:00
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+- id: T-F8-05-C
+  reading_en: working days 08:00-17:00 or whenever on call
+  reading_vi: ngày làm việc 08:00–17:00 hoặc khi đang trực
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "work" && context.minute >= 480 && context.minute < 1020 };
+
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.onCall };

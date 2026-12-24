@@ -1,0 +1,20 @@
+# E10 count step (exploratory): copy of configs/rq1/confirm_llm_gptoss.yaml; changed: stage, arms (FROZEN dropped), out_dir.
+# Run ONLY with CPSEDGE_LLM_COUNT_ONLY and CPSEDGE_LLM_CACHE=cache/llm/count set (scripts/explore/run_e10_count.ps1).
+rq: rq1
+stage: explore-e10-count-gptoss
+datasets: [extrasensory]
+protected_attribute: atHome
+owners_file: configs/confirm_owners.txt
+policy: gold
+method: aci
+arms: ['LLM|gpt-oss:20b|0', 'LLM|gpt-oss:20b|1', 'LLM|gpt-oss:20b|2']
+workloads: [W1, W3a, W3b, W3c, W3d, W3e]
+repeats: [1, 5, 20, 100]          # W3b
+hold_fixed_on_repeat: [interval, policy_version, grants, refinements]
+outages: {W3c: adversarial, default: none}
+owner_answers: none
+mode: in_process
+stores: {records: store/records.sqlite, policies: store/policy.sqlite}
+data_root: data
+workloads_dir: data/workloads_confirm      # pilot keeps data/workloads (assignment.csv is rewritten per build)
+out_dir: results/explore/e10/count_gptoss

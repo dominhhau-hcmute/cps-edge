@@ -1,0 +1,53 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F5-10
+family: F5
+split: test
+provisional: true
+card_en: My supervisor may see my location on days off when I am on call; nobody may see it on days off while I am at home.
+card_vi: Quản lý được xem vị trí ngày nghỉ khi tôi trực; không ai được xem ngày nghỉ khi tôi ở nhà.
+attributes_needed:
+- atHome
+- dayType
+- onCall
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "off" && context.onCall };
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "off" && context.atHome };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - 'off'
+    - op: 'true'
+      args:
+      - onCall
+- effect: forbid
+  roles: null
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - 'off'
+    - op: 'true'
+      args:
+      - atHome

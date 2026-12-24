@@ -1,0 +1,21 @@
+# E06a (exploratory): copy of configs/rq3/confirm.yaml; changed: stage, arms, arm_methods, arm_stores, acq, budgets, eta_test, out_dir; curves removed.
+rq: rq3
+stage: explore-e06a-a200
+protected_attribute: atHome
+owners_file: configs/confirm_owners.txt
+policy: gold
+method: aci                        # PREREG D4
+arms: [GEOFENCE]
+arm_methods: {GEOFENCE: geofence_a200}
+arm_stores: {geofence_a200: store/explore/records_geofence_a200.sqlite}
+workload: W2
+acq: [COST]
+budgets: []
+eta_test: []
+outages: burst
+owner: {p_answer: [0.7, 0.1, 0.2], delay_median_s: 600, delay_sigma: 1.0}
+theta_s: 3600
+stores: {records: store/records.sqlite, policies: store/policy.sqlite}
+data_root: data
+workloads_dir: data/workloads_confirm      # pilot keeps data/workloads (assignment.csv is rewritten per build)
+out_dir: results/explore/e06/rq3_a200

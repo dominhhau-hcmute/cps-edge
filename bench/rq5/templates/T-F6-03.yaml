@@ -1,0 +1,27 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F6-03
+family: F6
+split: dev
+provisional: true
+card_en: Only HR may see my location, and only on working days.
+card_vi: Chỉ nhân sự được xem vị trí của tôi, và chỉ vào ngày làm việc.
+attributes_needed:
+- dayType
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"hr",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" };
+semantics:
+- effect: permit
+  roles:
+  - hr
+  when:
+    op: eq
+    args:
+    - dayType
+    - work

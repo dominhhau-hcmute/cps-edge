@@ -1,0 +1,20 @@
+# RQ1 LLM arm, confirmatory owners (PREREG v1.0 §7.5, X9): an LLM as the decision maker. Secondary, RQ1 only.
+# One model per run (VRAM). Arm name LLM|<ollama model>|<seed>; decisions come from cache/llm (first stored answer wins).
+rq: rq1
+stage: confirm-llm-gptoss
+datasets: [extrasensory]
+protected_attribute: atHome
+owners_file: configs/confirm_owners.txt
+policy: gold
+method: aci
+arms: [FROZEN, 'LLM|gpt-oss:20b|0', 'LLM|gpt-oss:20b|1', 'LLM|gpt-oss:20b|2']
+workloads: [W1, W3a, W3b, W3c, W3d, W3e]
+repeats: [1, 5, 20, 100]          # W3b
+hold_fixed_on_repeat: [interval, policy_version, grants, refinements]
+outages: {W3c: adversarial, default: none}
+owner_answers: none
+mode: in_process
+stores: {records: store/records.sqlite, policies: store/policy.sqlite}
+data_root: data
+workloads_dir: data/workloads_confirm      # pilot keeps data/workloads (assignment.csv is rewritten per build)
+out_dir: results/rq1_llm_gptoss_confirm

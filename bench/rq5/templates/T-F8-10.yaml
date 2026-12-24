@@ -1,0 +1,69 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F8-10
+family: F8
+split: test
+provisional: true
+card_en: On days off my supervisor may see my location only if I am on call or out.
+card_vi: Ngày nghỉ quản lý chỉ được xem vị trí khi tôi trực hoặc ra ngoài.
+attributes_needed:
+- atHome
+- dayType
+- onCall
+- role
+notes: 'ambiguous: one gold per interpretation'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "off" && (context.onCall || (!context.atHome)) };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - 'off'
+    - op: or
+      args:
+      - op: 'true'
+        args:
+        - onCall
+      - op: not
+        args:
+        - op: 'true'
+          args:
+          - atHome
+interpretations:
+- id: T-F8-10-A
+  reading_en: 'days off: on call or not at home; working days: not mentioned, denied'
+  reading_vi: 'ngày nghỉ: khi trực hoặc không ở nhà; ngày làm việc không nói tới nên không được'
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "off" && (context.onCall || (!context.atHome)) };
+- id: T-F8-10-B
+  reading_en: 'days off: on call or not at home; working days: always'
+  reading_vi: ngày nghỉ như trên; ngày làm việc luôn được
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "off" && (context.onCall || (!context.atHome)) };
+
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "work" };

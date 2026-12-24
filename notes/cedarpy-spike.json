@@ -1,0 +1,914 @@
+{
+  "_version": "unknown",
+  "_api": {
+    "Any": "(*args, **kwargs)",
+    "AuthzResult": "(authz_resp: dict) -> None",
+    "Decision": "(value, names=None, *, module=None, qualname=None, type=None, start=1, boundary=None)",
+    "Diagnostics": "(diagnostics: dict) -> None",
+    "Entities": "(_inner: '_internal.Entities') -> None",
+    "Enum": "(value, names=None, *, module=None, qualname=None, type=None, start=1, boundary=None)",
+    "List": "(*args, **kwargs)",
+    "Optional": "(*args, **kwds)",
+    "PartialAuthzResult": "(authz_resp: dict) -> None",
+    "PartialDiagnostics": "(diagnostics: dict) -> None",
+    "PolicySet": "()",
+    "Schema": "()",
+    "Union": "(*args, **kwds)",
+    "ValidationError": "(error_dict: dict) -> None",
+    "ValidationResult": "(result_dict: dict) -> None",
+    "copy": "(x)",
+    "echo": "(s: str) -> str",
+    "format_policies": "(policies: str, line_width: int = 80, indent_width: int = 2) -> str",
+    "is_authorized": "(request: dict, policies: Union[str, PolicySet], entities: Union[str, List[dict], cedarpy.Entities], schema: Union[str, dict, Schema, NoneType] = None, verbose: bool = False) -> cedarpy.AuthzResult",
+    "is_authorized_batch": "(requests: List[dict], policies: Union[str, PolicySet], entities: Union[str, List[dict], cedarpy.Entities], schema: Union[str, dict, Schema, NoneType] = None, verbose: bool = False) -> List[cedarpy.AuthzResult]",
+    "is_authorized_partial": "(request: dict, policies: Union[str, PolicySet], entities: Union[str, List[dict], cedarpy.Entities], schema: Union[str, dict, Schema, NoneType] = None, verbose: bool = False) -> cedarpy.PartialAuthzResult",
+    "json": null,
+    "policies_from_json_str": "(policies: str) -> str",
+    "policies_to_json_str": "(policies: str) -> str",
+    "policies_to_pst": "(policies: str) -> 'pst.PolicySet'",
+    "pst": null,
+    "validate_policies": "(policies: str, schema: Union[str, dict, Schema], *, release_gil: bool = False) -> cedarpy.ValidationResult"
+  },
+  "Q1_to_json": {
+    "ok": true,
+    "result": "{\"templates\":{},\"staticPolicies\":{\"policy0\":{\"effect\":\"permit\",\"principal\":{\"op\":\"in\",\"entity\":{\"type\":\"Role\",\"id\":\"supervisor\"}},\"action\":{\"op\":\"==\",\"entity\":{\"type\":\"Action\",\"id\":\"read\"}},\"resource\":{\"op\":\"All\"},\"conditions\":[{\"kind\":\"when\",\"body\":{\"||\":{\"left\":{\"&&\":{\"left\":{\"&&\":{\"left\":{\"==\":{\"left\":{\".\":{\"left\":{\"Var\":\"context\"},\"attr\":\"dayType\"}},\"right\":{\"Value\":\"work\"}}},\"right\":{\">=\":{\"left\":{\".\":{\"left\":{\"Var\":\"context\"},\"attr\":\"minute\"}},\"right\":{\"Value\":480}}}}},\"right\":{\"<=\":{\"left\":{\".\":{\"left\":{\"Var\":\"context\"},\"attr\":\"minute\"}},\"right\":{\"Value\":1020}}}}},\"right\":{\"&&\":{\"left\":{\"==\":{\"left\":{\".\":{\"left\":{\"Var\":\"context\"},\"attr\":\"dayType\"}},\"right\":{\"Value\":\"off\"}}},\"right\":{\".\":{\"left\":{\"Var\":\"context\"},\"attr\":\"onCall\"}}}}}}}]},\"policy1\":{\"effect\":\"forbid\",\"principal\":{\"op\":\"All\"},\"action\":{\"op\":\"==\",\"entity\":{\"type\":\"Action\",\"id\":\"read\"}},\"resource\":{\"op\":\"All\"},\"conditions\":[{\"kind\":\"when\",\"body\":{\".\":{\"left\":{\"Var\":\"context\"},\"attr\":\"atHome\"}}}]}},\"templateLinks\":[]}",
+    "ms": 1.633
+  },
+  "Q1_validate": {
+    "ok": true,
+    "result": {
+      "__type__": "ValidationResult",
+      "__repr__": "ValidationResult(validation_passed=True, num_errors=0)",
+      "errors": [],
+      "id_annotations_by_policy_id": {},
+      "validation_passed": true
+    },
+    "ms": 1.641
+  },
+  "Q2::work 10:00 not home (binh)": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x000002954311AF90>",
+      "allowed": true,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Allow: 'Allow'>",
+        "name": "Allow",
+        "value": "Allow"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543118590>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": [
+          "policy0"
+        ]
+      },
+      "metrics": {
+        "parse_policies_duration_micros": 140,
+        "policies_pre_parsed": 0,
+        "parse_schema_duration_micros": 0,
+        "entities_pre_parsed": 0,
+        "schema_pre_parsed": 0,
+        "build_request_duration_micros": 363,
+        "load_entities_duration_micros": 156,
+        "authz_duration_micros": 48
+      }
+    },
+    "ms": 0.852
+  },
+  "_checks": [
+    {
+      "case": "work 10:00 not home (binh)",
+      "got": "Decision.Allow",
+      "expect": "allow",
+      "pass": true
+    },
+    {
+      "case": "work 10:00 AT HOME (binh)",
+      "got": "Decision.Deny",
+      "expect": "deny",
+      "pass": true
+    },
+    {
+      "case": "work 17:00 = minute 1020 boundary",
+      "got": "Decision.Allow",
+      "expect": "allow",
+      "pass": true
+    },
+    {
+      "case": "work 17:01 = minute 1021 boundary",
+      "got": "Decision.Deny",
+      "expect": "deny",
+      "pass": true
+    },
+    {
+      "case": "work 08:00 = minute 480 boundary",
+      "got": "Decision.Allow",
+      "expect": "allow",
+      "pass": true
+    },
+    {
+      "case": "work 07:59 = minute 479 boundary",
+      "got": "Decision.Deny",
+      "expect": "deny",
+      "pass": true
+    },
+    {
+      "case": "off 19:00 on call (q_B, onCall=true)",
+      "got": "Decision.Allow",
+      "expect": "allow",
+      "pass": true
+    },
+    {
+      "case": "off 19:00 not on call (q_B, onCall=false)",
+      "got": "Decision.Deny",
+      "expect": "deny",
+      "pass": true
+    },
+    {
+      "case": "customer, work 10:00 (q_D)",
+      "got": "Decision.Deny",
+      "expect": "deny",
+      "pass": true
+    },
+    {
+      "case": "has-policy, context WITHOUT atHome",
+      "got": "Decision.Deny",
+      "expect": "deny",
+      "pass": true
+    },
+    {
+      "case": "has-policy, atHome = true",
+      "got": "Decision.Allow",
+      "expect": "allow",
+      "pass": true
+    },
+    {
+      "case": "has-policy, atHome = false",
+      "got": "Decision.Allow",
+      "expect": "allow",
+      "pass": true
+    }
+  ],
+  "Q2::work 10:00 AT HOME (binh)": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x000002954311A390>",
+      "allowed": false,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Deny: 'Deny'>",
+        "name": "Deny",
+        "value": "Deny"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x000002954311A990>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": [
+          "policy1"
+        ]
+      },
+      "metrics": {
+        "authz_duration_micros": 7,
+        "parse_schema_duration_micros": 0,
+        "schema_pre_parsed": 0,
+        "parse_policies_duration_micros": 114,
+        "entities_pre_parsed": 0,
+        "policies_pre_parsed": 0,
+        "load_entities_duration_micros": 23,
+        "build_request_duration_micros": 43
+      }
+    },
+    "ms": 0.281
+  },
+  "Q2::work 17:00 = minute 1020 boundary": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x0000029543119F10>",
+      "allowed": true,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Allow: 'Allow'>",
+        "name": "Allow",
+        "value": "Allow"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x000002954311A410>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": [
+          "policy0"
+        ]
+      },
+      "metrics": {
+        "load_entities_duration_micros": 26,
+        "policies_pre_parsed": 0,
+        "authz_duration_micros": 8,
+        "parse_schema_duration_micros": 0,
+        "schema_pre_parsed": 0,
+        "entities_pre_parsed": 0,
+        "parse_policies_duration_micros": 102,
+        "build_request_duration_micros": 49
+      }
+    },
+    "ms": 0.281
+  },
+  "Q2::work 17:01 = minute 1021 boundary": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x0000029543118590>",
+      "allowed": false,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Deny: 'Deny'>",
+        "name": "Deny",
+        "value": "Deny"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543119990>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": []
+      },
+      "metrics": {
+        "parse_schema_duration_micros": 0,
+        "entities_pre_parsed": 0,
+        "build_request_duration_micros": 47,
+        "load_entities_duration_micros": 26,
+        "policies_pre_parsed": 0,
+        "authz_duration_micros": 7,
+        "parse_policies_duration_micros": 124,
+        "schema_pre_parsed": 0
+      }
+    },
+    "ms": 0.294
+  },
+  "Q2::work 08:00 = minute 480 boundary": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x00000295431192D0>",
+      "allowed": true,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Allow: 'Allow'>",
+        "name": "Allow",
+        "value": "Allow"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543118C10>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": [
+          "policy0"
+        ]
+      },
+      "metrics": {
+        "build_request_duration_micros": 36,
+        "parse_policies_duration_micros": 80,
+        "parse_schema_duration_micros": 0,
+        "schema_pre_parsed": 0,
+        "authz_duration_micros": 6,
+        "entities_pre_parsed": 0,
+        "load_entities_duration_micros": 18,
+        "policies_pre_parsed": 0
+      }
+    },
+    "ms": 0.213
+  },
+  "Q2::work 07:59 = minute 479 boundary": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x000002954311BC90>",
+      "allowed": false,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Deny: 'Deny'>",
+        "name": "Deny",
+        "value": "Deny"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x000002954311BBD0>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": []
+      },
+      "metrics": {
+        "load_entities_duration_micros": 20,
+        "authz_duration_micros": 6,
+        "entities_pre_parsed": 0,
+        "build_request_duration_micros": 36,
+        "policies_pre_parsed": 0,
+        "parse_schema_duration_micros": 0,
+        "parse_policies_duration_micros": 81,
+        "schema_pre_parsed": 0
+      }
+    },
+    "ms": 0.22
+  },
+  "Q2::off 19:00 on call (q_B, onCall=true)": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x000002954311BA90>",
+      "allowed": true,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Allow: 'Allow'>",
+        "name": "Allow",
+        "value": "Allow"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543117F10>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": [
+          "policy0"
+        ]
+      },
+      "metrics": {
+        "authz_duration_micros": 6,
+        "parse_schema_duration_micros": 0,
+        "load_entities_duration_micros": 18,
+        "parse_policies_duration_micros": 78,
+        "policies_pre_parsed": 0,
+        "entities_pre_parsed": 0,
+        "schema_pre_parsed": 0,
+        "build_request_duration_micros": 68
+      }
+    },
+    "ms": 0.242
+  },
+  "Q2::off 19:00 not on call (q_B, onCall=false)": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x0000029543118C10>",
+      "allowed": false,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Deny: 'Deny'>",
+        "name": "Deny",
+        "value": "Deny"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543117250>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": []
+      },
+      "metrics": {
+        "build_request_duration_micros": 37,
+        "entities_pre_parsed": 0,
+        "schema_pre_parsed": 0,
+        "parse_schema_duration_micros": 0,
+        "authz_duration_micros": 5,
+        "parse_policies_duration_micros": 104,
+        "policies_pre_parsed": 0,
+        "load_entities_duration_micros": 17
+      }
+    },
+    "ms": 0.23
+  },
+  "Q2::customer, work 10:00 (q_D)": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x0000029543116C50>",
+      "allowed": false,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Deny: 'Deny'>",
+        "name": "Deny",
+        "value": "Deny"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543116510>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": []
+      },
+      "metrics": {
+        "load_entities_duration_micros": 22,
+        "schema_pre_parsed": 0,
+        "authz_duration_micros": 4,
+        "parse_policies_duration_micros": 84,
+        "parse_schema_duration_micros": 0,
+        "entities_pre_parsed": 0,
+        "build_request_duration_micros": 36,
+        "policies_pre_parsed": 0
+      }
+    },
+    "ms": 0.218
+  },
+  "Q3::atHome missing, work 10:00": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x0000029543114350>",
+      "allowed": true,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Allow: 'Allow'>",
+        "name": "Allow",
+        "value": "Allow"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543114290>",
+        "errors": [
+          "error while evaluating policy `policy1`: record does not have the attribute `atHome`"
+        ],
+        "id_annotations_by_reason": {},
+        "reasons": [
+          "policy0"
+        ]
+      },
+      "metrics": {
+        "policies_pre_parsed": 0,
+        "build_request_duration_micros": 45,
+        "parse_schema_duration_micros": 0,
+        "parse_policies_duration_micros": 94,
+        "schema_pre_parsed": 0,
+        "entities_pre_parsed": 0,
+        "load_entities_duration_micros": 25,
+        "authz_duration_micros": 15
+      }
+    },
+    "ms": 0.292
+  },
+  "Q3::onCall missing, off 19:00 (q_B outage)": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x0000029543115450>",
+      "allowed": false,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Deny: 'Deny'>",
+        "name": "Deny",
+        "value": "Deny"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543115490>",
+        "errors": [
+          "error while evaluating policy `policy0`: record does not have the attribute `onCall`"
+        ],
+        "id_annotations_by_reason": {},
+        "reasons": []
+      },
+      "metrics": {
+        "parse_policies_duration_micros": 191,
+        "load_entities_duration_micros": 45,
+        "authz_duration_micros": 14,
+        "policies_pre_parsed": 0,
+        "parse_schema_duration_micros": 0,
+        "build_request_duration_micros": 83,
+        "schema_pre_parsed": 0,
+        "entities_pre_parsed": 0
+      }
+    },
+    "ms": 0.502
+  },
+  "Q3::dayType missing, 10:00 (q_C outage)": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x0000029543115A10>",
+      "allowed": false,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Deny: 'Deny'>",
+        "name": "Deny",
+        "value": "Deny"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543115BD0>",
+        "errors": [
+          "error while evaluating policy `policy0`: record does not have the attribute `dayType`"
+        ],
+        "id_annotations_by_reason": {},
+        "reasons": []
+      },
+      "metrics": {
+        "authz_duration_micros": 5,
+        "entities_pre_parsed": 0,
+        "build_request_duration_micros": 34,
+        "load_entities_duration_micros": 20,
+        "policies_pre_parsed": 0,
+        "schema_pre_parsed": 0,
+        "parse_policies_duration_micros": 83,
+        "parse_schema_duration_micros": 0
+      }
+    },
+    "ms": 0.217
+  },
+  "Q3::atHome missing WITH schema": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x0000029543115450>",
+      "allowed": false,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.NoDecision: 'NoDecision'>",
+        "name": "NoDecision",
+        "value": "NoDecision"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543115490>",
+        "errors": [
+          "failed to build request: while parsing context, expected the record to have an attribute `atHome`, but it does not"
+        ],
+        "id_annotations_by_reason": {},
+        "reasons": []
+      },
+      "metrics": {}
+    },
+    "ms": 0.402
+  },
+  "Q4_exists": true,
+  "Q4::atHome = unknown() in context": {
+    "ok": true,
+    "result": {
+      "__type__": "PartialAuthzResult",
+      "__repr__": "<cedarpy.PartialAuthzResult object at 0x000002954311D890>",
+      "allowed": false,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.NoDecision: 'NoDecision'>",
+        "name": "NoDecision",
+        "value": "NoDecision"
+      },
+      "diagnostics": {
+        "__type__": "PartialDiagnostics",
+        "__repr__": "<cedarpy.PartialDiagnostics object at 0x000002954311CB10>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "may_be_determining": [
+          "policy0",
+          "policy1"
+        ],
+        "must_be_determining": [],
+        "nontrivial_residuals": [
+          "policy1"
+        ],
+        "reasons": [
+          "policy0"
+        ],
+        "unknown_entities": []
+      },
+      "metrics": {
+        "parse_schema_duration_micros": 0,
+        "schema_pre_parsed": 0,
+        "load_entities_duration_micros": 21,
+        "parse_policies_duration_micros": 85,
+        "authz_duration_micros": 11,
+        "build_request_duration_micros": 93,
+        "entities_pre_parsed": 0,
+        "policies_pre_parsed": 0
+      },
+      "residuals": {
+        "policy1": {
+          "effect": "forbid",
+          "principal": {
+            "op": "All"
+          },
+          "action": {
+            "op": "All"
+          },
+          "resource": {
+            "op": "All"
+          },
+          "conditions": [
+            {
+              "kind": "'when'",
+              "body": "{'&&': {'left': {'Value': True}, 'right': {'&&': {'left': {'Value': True}, 'right': {'&&': {'left': {'Value': True}, 'right': {'unknown': [{'Value': 'atHome'}]}}}}}}}"
+            }
+          ]
+        },
+        "policy0": {
+          "effect": "permit",
+          "principal": {
+            "op": "All"
+          },
+          "action": {
+            "op": "All"
+          },
+          "resource": {
+            "op": "All"
+          },
+          "conditions": [
+            {
+              "kind": "'when'",
+              "body": "{'Value': True}"
+            }
+          ]
+        }
+      }
+    },
+    "ms": 0.4
+  },
+  "Q4::atHome omitted from context": {
+    "ok": true,
+    "result": {
+      "__type__": "PartialAuthzResult",
+      "__repr__": "<cedarpy.PartialAuthzResult object at 0x000002954311FBD0>",
+      "allowed": true,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Allow: 'Allow'>",
+        "name": "Allow",
+        "value": "Allow"
+      },
+      "diagnostics": {
+        "__type__": "PartialDiagnostics",
+        "__repr__": "<cedarpy.PartialDiagnostics object at 0x000002954311FB90>",
+        "errors": [
+          "error while evaluating policy `policy1`: record does not have the attribute `atHome`"
+        ],
+        "id_annotations_by_reason": {},
+        "may_be_determining": [
+          "policy0"
+        ],
+        "must_be_determining": [
+          "policy0"
+        ],
+        "nontrivial_residuals": [],
+        "reasons": [
+          "policy0"
+        ],
+        "unknown_entities": []
+      },
+      "metrics": {
+        "policies_pre_parsed": 0,
+        "entities_pre_parsed": 0,
+        "build_request_duration_micros": 42,
+        "load_entities_duration_micros": 20,
+        "authz_duration_micros": 5,
+        "parse_schema_duration_micros": 0,
+        "schema_pre_parsed": 0,
+        "parse_policies_duration_micros": 87
+      },
+      "residuals": {
+        "policy1": {
+          "effect": "forbid",
+          "principal": {
+            "op": "All"
+          },
+          "action": {
+            "op": "All"
+          },
+          "resource": {
+            "op": "All"
+          },
+          "conditions": [
+            {
+              "kind": "'when'",
+              "body": "{'Value': False}"
+            }
+          ]
+        },
+        "policy0": {
+          "effect": "permit",
+          "principal": {
+            "op": "All"
+          },
+          "action": {
+            "op": "All"
+          },
+          "resource": {
+            "op": "All"
+          },
+          "conditions": [
+            {
+              "kind": "'when'",
+              "body": "{'Value': True}"
+            }
+          ]
+        }
+      }
+    },
+    "ms": 0.271
+  },
+  "Q4::all known, not home (should be concrete Allow)": {
+    "ok": true,
+    "result": {
+      "__type__": "PartialAuthzResult",
+      "__repr__": "<cedarpy.PartialAuthzResult object at 0x0000029543120890>",
+      "allowed": true,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Allow: 'Allow'>",
+        "name": "Allow",
+        "value": "Allow"
+      },
+      "diagnostics": {
+        "__type__": "PartialDiagnostics",
+        "__repr__": "<cedarpy.PartialDiagnostics object at 0x0000029543120850>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "may_be_determining": [
+          "policy0"
+        ],
+        "must_be_determining": [
+          "policy0"
+        ],
+        "nontrivial_residuals": [],
+        "reasons": [
+          "policy0"
+        ],
+        "unknown_entities": []
+      },
+      "metrics": {
+        "policies_pre_parsed": 0,
+        "parse_schema_duration_micros": 0,
+        "authz_duration_micros": 5,
+        "entities_pre_parsed": 0,
+        "build_request_duration_micros": 43,
+        "schema_pre_parsed": 0,
+        "parse_policies_duration_micros": 84,
+        "load_entities_duration_micros": 21
+      },
+      "residuals": {
+        "policy1": {
+          "effect": "forbid",
+          "principal": {
+            "op": "All"
+          },
+          "action": {
+            "op": "All"
+          },
+          "resource": {
+            "op": "All"
+          },
+          "conditions": [
+            {
+              "kind": "'when'",
+              "body": "{'Value': False}"
+            }
+          ]
+        },
+        "policy0": {
+          "effect": "permit",
+          "principal": {
+            "op": "All"
+          },
+          "action": {
+            "op": "All"
+          },
+          "resource": {
+            "op": "All"
+          },
+          "conditions": [
+            {
+              "kind": "'when'",
+              "body": "{'Value': True}"
+            }
+          ]
+        }
+      }
+    },
+    "ms": 0.257
+  },
+  "Q5::context WITHOUT atHome": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x000002954311F410>",
+      "allowed": false,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Deny: 'Deny'>",
+        "name": "Deny",
+        "value": "Deny"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x000002954311FA10>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": [
+          "policy1"
+        ]
+      },
+      "metrics": {
+        "policies_pre_parsed": 0,
+        "build_request_duration_micros": 29,
+        "load_entities_duration_micros": 19,
+        "parse_schema_duration_micros": 0,
+        "entities_pre_parsed": 0,
+        "schema_pre_parsed": 0,
+        "authz_duration_micros": 4,
+        "parse_policies_duration_micros": 60
+      }
+    },
+    "ms": 0.18
+  },
+  "Q5::atHome = true": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x00000295431205D0>",
+      "allowed": true,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Allow: 'Allow'>",
+        "name": "Allow",
+        "value": "Allow"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543120090>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": [
+          "policy0"
+        ]
+      },
+      "metrics": {
+        "parse_policies_duration_micros": 41,
+        "build_request_duration_micros": 30,
+        "policies_pre_parsed": 0,
+        "parse_schema_duration_micros": 0,
+        "load_entities_duration_micros": 16,
+        "authz_duration_micros": 3,
+        "entities_pre_parsed": 0,
+        "schema_pre_parsed": 0
+      }
+    },
+    "ms": 0.148
+  },
+  "Q5::atHome = false": {
+    "ok": true,
+    "result": {
+      "__type__": "AuthzResult",
+      "__repr__": "<cedarpy.AuthzResult object at 0x00000295431210D0>",
+      "allowed": true,
+      "correlation_id": null,
+      "decision": {
+        "__type__": "Decision",
+        "__repr__": "<Decision.Allow: 'Allow'>",
+        "name": "Allow",
+        "value": "Allow"
+      },
+      "diagnostics": {
+        "__type__": "Diagnostics",
+        "__repr__": "<cedarpy.Diagnostics object at 0x0000029543120F50>",
+        "errors": [],
+        "id_annotations_by_reason": {},
+        "reasons": [
+          "policy0"
+        ]
+      },
+      "metrics": {
+        "policies_pre_parsed": 0,
+        "authz_duration_micros": 3,
+        "parse_schema_duration_micros": 0,
+        "schema_pre_parsed": 0,
+        "parse_policies_duration_micros": 38,
+        "build_request_duration_micros": 27,
+        "entities_pre_parsed": 0,
+        "load_entities_duration_micros": 15
+      }
+    },
+    "ms": 0.137
+  }
+}

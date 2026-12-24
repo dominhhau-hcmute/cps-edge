@@ -1,0 +1,40 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F5-09
+family: F5
+split: test
+provisional: true
+card_en: Everyone may see my location when I am on call; no one may see it after 21:00, on call or not.
+card_vi: Mọi người được xem vị trí khi tôi trực; không ai được xem sau 21:00, dù có trực hay không.
+attributes_needed:
+- minute
+- onCall
+notes: '''after 21:00'' = 21:00 or later (convention C3)'
+cedar: |
+  permit (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.onCall };
+
+  forbid (
+    principal,
+    action == Action::"read",
+    resource
+  )
+  when { context.minute >= 1260 };
+semantics:
+- effect: permit
+  roles: null
+  when:
+    op: 'true'
+    args:
+    - onCall
+- effect: forbid
+  roles: null
+  when:
+    op: cmp
+    args:
+    - minute
+    - '>='
+    - 1260

@@ -1,0 +1,50 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F7-03
+family: F7
+split: dev
+provisional: true
+card_en: My supervisor may see records made during 08:00-17:00, and only when viewing during 08:00-17:00.
+card_vi: Quản lý được xem bản ghi tạo trong 08:00–17:00, và chỉ khi xem trong 08:00–17:00.
+attributes_needed:
+- accessMinute
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.minute >= 480 && context.minute < 1020 && context.accessMinute >= 480 && context.accessMinute < 1020 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1020
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - accessMinute
+        - '>='
+        - 480
+      - op: cmp
+        args:
+        - accessMinute
+        - <
+        - 1020

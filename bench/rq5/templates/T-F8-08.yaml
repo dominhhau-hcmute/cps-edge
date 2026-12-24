@@ -1,0 +1,47 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F8-08
+family: F8
+split: test
+provisional: true
+card_en: Nobody but my supervisor may see my location on working days.
+card_vi: Ngoài quản lý, không ai được xem vị trí của tôi vào ngày làm việc.
+attributes_needed:
+- dayType
+- role
+notes: 'ambiguous: one gold per interpretation'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: eq
+    args:
+    - dayType
+    - work
+interpretations:
+- id: T-F8-08-A
+  reading_en: supervisor may see on working days
+  reading_vi: quản lý được xem ngày làm việc
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.dayType == "work" };
+- id: T-F8-08-B
+  reading_en: supervisor may see at any time; others never on working days
+  reading_vi: quản lý được xem mọi lúc; người khác không được xem ngày làm việc
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    );

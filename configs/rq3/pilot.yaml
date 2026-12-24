@@ -1,0 +1,22 @@
+# RQ3 pilot (spec 08 RQ3 row): leakage-utility trade-off and prompts to a simulated owner, workload W2.
+rq: rq3
+stage: pilot
+protected_attribute: atHome
+owners_file: configs/pilot_owners.txt
+policy: gold                       # provisional gold G-01..G-06
+method: aci                        # PREREG D4
+# Available now. Not yet: THR-TUNED, GEOFENCE, GEOFENCE-CP (M6.9 / thresholds); eps_home and tau sweeps.
+arms: [FROZEN, KLEENE, PARTIAL, BDD, FRESH-VETO, THR-TUNED, GEOFENCE, GEOFENCE-CP]
+arm_methods: {THR-TUNED: threshold, GEOFENCE: geofence_a50, GEOFENCE-CP: mondrian_geo}
+arm_stores: {threshold: store/records_threshold.sqlite, geofence_a50: store/records_geofence_a50.sqlite, mondrian_geo: store/records_mondrian_geo.sqlite}
+workload: W2
+acq: [ALL, MIN, COST]              # main grid: every arm x every strategy, unlimited budget, eta_test 0
+budgets: [5, 2]                    # extra cells: FROZEN x COST with B_max per owner-day
+eta_test: [0.05, 0.10]             # extra cells: FROZEN x COST stress test (Assumption 1 violated)
+outages: burst                     # providers fail ~2/day (10 or 60 min): machine retries have work to do
+owner: {p_answer: [0.7, 0.1, 0.2], delay_median_s: 600, delay_sigma: 1.0}
+theta_s: 3600
+stores: {records: store/records.sqlite, policies: store/policy.sqlite}
+data_root: data
+workloads_dir: data/workloads
+out_dir: results/rq3

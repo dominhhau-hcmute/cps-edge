@@ -1,0 +1,67 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F8-09
+family: F8
+split: test
+provisional: true
+card_en: My supervisor may see my location until noon, except at home.
+card_vi: Quản lý được xem vị trí cho tới trưa, trừ khi ở nhà.
+attributes_needed:
+- atHome
+- minute
+- role
+notes: 'ambiguous: one gold per interpretation'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.minute < 720 && (!context.atHome) };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: cmp
+      args:
+      - minute
+      - <
+      - 720
+    - op: not
+      args:
+      - op: 'true'
+        args:
+        - atHome
+interpretations:
+- id: T-F8-09-A
+  reading_en: before 12:00
+  reading_vi: trước 12:00
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.minute < 720 && (!context.atHome) };
+- id: T-F8-09-B
+  reading_en: until and including 12:00
+  reading_vi: tới hết 12:00
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.minute <= 720 && (!context.atHome) };
+- id: T-F8-09-C
+  reading_en: until 13:00 (end of lunch)
+  reading_vi: tới 13:00 (hết giờ trưa)
+  cedar: |
+    permit (
+      principal in Role::"supervisor",
+      action == Action::"read",
+      resource
+    )
+    when { context.minute < 780 && (!context.atHome) };

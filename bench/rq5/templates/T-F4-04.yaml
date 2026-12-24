@@ -1,0 +1,43 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F4-04
+family: F4
+split: dev
+provisional: true
+card_en: When I am away from home, my supervisor may see my location from 07:00 to 21:00 on any day.
+card_vi: Khi tôi không ở nhà, quản lý được xem vị trí từ 07:00 đến 21:00 mọi ngày.
+attributes_needed:
+- atHome
+- minute
+- role
+notes: ''
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { (!context.atHome) && context.minute >= 420 && context.minute < 1260 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: not
+      args:
+      - op: 'true'
+        args:
+        - atHome
+    - op: and
+      args:
+      - op: cmp
+        args:
+        - minute
+        - '>='
+        - 420
+      - op: cmp
+        args:
+        - minute
+        - <
+        - 1260

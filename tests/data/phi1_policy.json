@@ -1,0 +1,144 @@
+{
+  "templates": {},
+  "staticPolicies": {
+    "policy0": {
+      "effect": "permit",
+      "principal": {
+        "op": "in",
+        "entity": {
+          "type": "Role",
+          "id": "supervisor"
+        }
+      },
+      "action": {
+        "op": "==",
+        "entity": {
+          "type": "Action",
+          "id": "read"
+        }
+      },
+      "resource": {
+        "op": "All"
+      },
+      "conditions": [
+        {
+          "kind": "when",
+          "body": {
+            "||": {
+              "left": {
+                "&&": {
+                  "left": {
+                    "&&": {
+                      "left": {
+                        "==": {
+                          "left": {
+                            ".": {
+                              "left": {
+                                "Var": "context"
+                              },
+                              "attr": "dayType"
+                            }
+                          },
+                          "right": {
+                            "Value": "work"
+                          }
+                        }
+                      },
+                      "right": {
+                        ">=": {
+                          "left": {
+                            ".": {
+                              "left": {
+                                "Var": "context"
+                              },
+                              "attr": "minute"
+                            }
+                          },
+                          "right": {
+                            "Value": 480
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "right": {
+                    "<=": {
+                      "left": {
+                        ".": {
+                          "left": {
+                            "Var": "context"
+                          },
+                          "attr": "minute"
+                        }
+                      },
+                      "right": {
+                        "Value": 1020
+                      }
+                    }
+                  }
+                }
+              },
+              "right": {
+                "&&": {
+                  "left": {
+                    "==": {
+                      "left": {
+                        ".": {
+                          "left": {
+                            "Var": "context"
+                          },
+                          "attr": "dayType"
+                        }
+                      },
+                      "right": {
+                        "Value": "off"
+                      }
+                    }
+                  },
+                  "right": {
+                    ".": {
+                      "left": {
+                        "Var": "context"
+                      },
+                      "attr": "onCall"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "policy1": {
+      "effect": "forbid",
+      "principal": {
+        "op": "All"
+      },
+      "action": {
+        "op": "==",
+        "entity": {
+          "type": "Action",
+          "id": "read"
+        }
+      },
+      "resource": {
+        "op": "All"
+      },
+      "conditions": [
+        {
+          "kind": "when",
+          "body": {
+            ".": {
+              "left": {
+                "Var": "context"
+              },
+              "attr": "atHome"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "templateLinks": []
+}

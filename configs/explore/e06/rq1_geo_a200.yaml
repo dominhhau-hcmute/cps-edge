@@ -1,0 +1,19 @@
+# E06a (exploratory): copy of configs/rq1/confirm.yaml; changed: stage, arms, arm_methods, arm_stores, workloads, out_dir.
+rq: rq1
+stage: explore-e06a-a200
+datasets: [extrasensory]
+protected_attribute: atHome
+owners_file: configs/confirm_owners.txt
+policy: gold                     # gold templates G-01..G-06 (bench/templates), frozen
+method: aci                      # frozen sets = data/annotations/aci (PREREG D4)
+arms: [GEOFENCE]
+arm_methods: {GEOFENCE: geofence_a200}
+arm_stores: {geofence_a200: store/explore/records_geofence_a200.sqlite}
+workloads: [W1, W3a]
+outages: {W3c: adversarial, default: none}
+owner_answers: none              # RQ1 isolates the evidence layer: withheld records expire
+mode: in_process
+stores: {records: store/records.sqlite, policies: store/policy.sqlite}
+data_root: data
+workloads_dir: data/workloads_confirm      # pilot keeps data/workloads (assignment.csv is rewritten per build)
+out_dir: results/explore/e06/rq1_a200

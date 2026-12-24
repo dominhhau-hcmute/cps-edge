@@ -1,0 +1,35 @@
+# DRAFT gold by the authors; final gold = annotators' adjudicated decisions (bench/rq5/README.md)
+id: T-F2-08
+family: F2
+split: test
+provisional: true
+card_en: On working days my supervisor may see my location after 12:00; on days off not at all.
+card_vi: Ngày làm việc quản lý được xem vị trí của tôi sau 12:00; ngày nghỉ thì không.
+attributes_needed:
+- dayType
+- minute
+- role
+notes: '''after 12:00'' = 12:00 or later (convention C3)'
+cedar: |
+  permit (
+    principal in Role::"supervisor",
+    action == Action::"read",
+    resource
+  )
+  when { context.dayType == "work" && context.minute >= 720 };
+semantics:
+- effect: permit
+  roles:
+  - supervisor
+  when:
+    op: and
+    args:
+    - op: eq
+      args:
+      - dayType
+      - work
+    - op: cmp
+      args:
+      - minute
+      - '>='
+      - 720
