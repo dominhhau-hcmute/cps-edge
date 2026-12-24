@@ -1,0 +1,78 @@
+# reverse direction: baseline_* = frozen operating point (curve_aci_e0.01 / curve_mgeo_e0.01); curve_utility_at_leak = best competitor point at leak <= that; diff > 0 means THR / GEOFENCE returns more
+comparison,leak,owner,baseline_leak,baseline_utility,curve_utility_at_leak,matched,dominated,diff,name,kind
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_00eabed2,1.0,1.0,1.0,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_098a72a5,0.0,0.9074960127591707,0.9106858054226475,True,False,0.0031897926634768536,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_0a986513,0.0,1.0,,False,True,,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_0bfc35e2,0.17647058823529413,1.0,1.0,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_1155ff54,0.05747126436781609,0.8975609756097561,1.0,True,False,0.10243902439024388,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_1538c99f,0.030357142857142857,0.9607142857142857,0.9607142857142857,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_33a85c34,0.14423076923076922,0.6697860962566845,0.9906417112299465,True,False,0.320855614973262,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_3600d531,0.11781609195402298,0.5866666666666667,0.4533333333333333,True,True,-0.13333333333333336,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_481f4dd2,0.06172839506172839,0.9654178674351584,0.9812680115273775,True,False,0.015850144092219076,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_5152a2df,0.0,0.8391608391608392,0.986013986013986,True,False,0.14685314685314688,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_59818cd2,0.29411764705882354,1.0,,False,True,,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_59eefae0,0.0049504950495049506,0.9581005586592178,1.0,True,False,0.04189944134078216,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_665514de,0.043478260869565216,0.6853932584269663,,False,True,,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_7ce37510,0.15789473684210525,0.9775474956822107,1.0,True,False,0.022452504317789335,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_8023fe1a,0.030418250950570342,0.9965556831228473,0.9965556831228473,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_83cf687b,0.015748031496062992,1.0,1.0,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_a7599a50,0.09352517985611511,0.9823008849557522,1.0,True,False,0.017699115044247815,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_c48ce857,0.07142857142857142,1.0,1.0,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp,es_ccaf77f0,0.08,0.9971751412429378,1.0,True,False,0.0028248587570621764,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_00eabed2,0.0,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_098a72a5,0.1,0.8309409888357256,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_0a986513,0.0,1.0,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_0bfc35e2,0.0,0.9477611940298507,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_1155ff54,0.0,1.0,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_1538c99f,0.005357142857142857,0.9464285714285714,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_33a85c34,0.08653846153846154,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_3600d531,0.12643678160919541,1.0,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_481f4dd2,0.012345679012345678,0.9365994236311239,0.9365994236311239,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_5152a2df,0.0,0.916083916083916,1.0,True,False,0.08391608391608396,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_59818cd2,0.29411764705882354,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_59eefae0,0.0,1.0,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_665514de,0.043478260869565216,0.6853932584269663,0.6853932584269663,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_7ce37510,0.0,1.0,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_8023fe1a,0.0038022813688212928,0.8208955223880597,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_83cf687b,0.015748031496062992,1.0,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_a7599a50,0.07194244604316546,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_c48ce857,0.0,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp,es_ccaf77f0,0.0,0.9971751412429378,,False,True,,GEOFENCE,direct
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_00eabed2,1.0,1.0,1.0,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_098a72a5,0.0,0.9074960127591707,0.9106858054226475,True,False,0.0031897926634768536,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_0a986513,0.0,1.0,1.0,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_0bfc35e2,0.0,1.0,1.0,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_1155ff54,0.04597701149425287,0.8975609756097561,1.0,True,False,0.10243902439024388,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_1538c99f,0.02857142857142857,0.9607142857142857,0.9607142857142857,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_33a85c34,0.1346153846153846,0.6697860962566845,0.9906417112299465,True,False,0.320855614973262,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_3600d531,0.017241379310344827,0.5866666666666667,0.4533333333333333,True,True,-0.13333333333333336,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_481f4dd2,0.0,0.9654178674351584,0.9812680115273775,True,False,0.015850144092219076,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_5152a2df,0.0,0.8391608391608392,0.993006993006993,True,False,0.15384615384615385,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_59818cd2,0.0,1.0,,False,True,,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_59eefae0,0.0049504950495049506,0.9581005586592178,1.0,True,False,0.04189944134078216,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_665514de,0.0,0.6853932584269663,,False,True,,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_7ce37510,0.15789473684210525,0.9775474956822107,1.0,True,False,0.022452504317789335,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_8023fe1a,0.022813688212927757,0.9965556831228473,0.9965556831228473,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_83cf687b,0.015748031496062992,1.0,1.0,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_a7599a50,0.0,0.9823008849557522,1.0,True,False,0.017699115044247815,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_c48ce857,0.07142857142857142,1.0,1.0,True,False,0.0,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_aci_e0.01 vs THR-TUNED curve,exrp_unconsented,es_ccaf77f0,0.005714285714285714,0.9971751412429378,1.0,True,False,0.0028248587570621764,THR-TUNED,curve_thr vs FROZEN e0.01
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_00eabed2,0.0,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_098a72a5,0.1,0.8309409888357256,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_0a986513,0.0,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_0bfc35e2,0.0,0.9477611940298507,1.0,True,False,0.052238805970149294,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_1155ff54,0.0,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_1538c99f,0.0,0.9464285714285714,1.0,True,False,0.0535714285714286,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_33a85c34,0.0,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_3600d531,0.0028735632183908046,1.0,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_481f4dd2,0.0,0.9365994236311239,0.9365994236311239,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_5152a2df,0.0,0.916083916083916,1.0,True,False,0.08391608391608396,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_59818cd2,0.0,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_59eefae0,0.0,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_665514de,0.0,0.6853932584269663,0.6853932584269663,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_7ce37510,0.0,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_8023fe1a,0.0,0.8208955223880597,0.9977037887485649,True,False,0.17680826636050517,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_83cf687b,0.015748031496062992,1.0,,False,True,,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_a7599a50,0.0,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_c48ce857,0.0,1.0,1.0,True,False,0.0,GEOFENCE,direct
+curve_mgeo_e0.01 vs GEOFENCE@main (direct),exrp_unconsented,es_ccaf77f0,0.0,0.9971751412429378,0.9971751412429378,True,False,0.0,GEOFENCE,direct

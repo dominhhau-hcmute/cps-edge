@@ -1,0 +1,33 @@
+comparison,direction,leak,step,owners,reason
+THR-TUNED,forward,exrp,1 confirmatory owners,34,
+THR-TUNED,forward,exrp,2 baseline row present,34,no baseline row
+THR-TUNED,forward,exrp,3 n_P_gold > 0,20,P* empty under W2
+THR-TUNED,forward,exrp,4 exrp and utility defined,19,leak or utility undefined
+THR-TUNED,forward,exrp,5 matched,12,no curve point at leak <= baseline leak (counts as baseline wins)
+THR-TUNED,forward,exrp,6a baseline returns more,4,
+THR-TUNED,forward,exrp,6b tie,6,
+THR-TUNED,forward,exrp,6c baseline returns less,2,
+GEOFENCE,forward,exrp,1 confirmatory owners,34,
+GEOFENCE,forward,exrp,2 baseline row present,34,no baseline row
+GEOFENCE,forward,exrp,3 n_P_gold > 0,20,P* empty under W2
+GEOFENCE,forward,exrp,4 exrp and utility defined,19,leak or utility undefined
+GEOFENCE,forward,exrp,5 matched,19,no curve point at leak <= baseline leak (counts as baseline wins)
+GEOFENCE,forward,exrp,6a baseline returns more,5,
+GEOFENCE,forward,exrp,6b tie,13,
+GEOFENCE,forward,exrp,6c baseline returns less,1,
+THR-TUNED,forward,exrp_unconsented,1 confirmatory owners,34,
+THR-TUNED,forward,exrp_unconsented,2 baseline row present,34,no baseline row
+THR-TUNED,forward,exrp_unconsented,3 n_P_gold > 0,20,P* empty under W2
+THR-TUNED,forward,exrp_unconsented,4 exrp_unconsented and utility defined,19,leak or utility undefined
+THR-TUNED,forward,exrp_unconsented,5 matched,15,no curve point at leak <= baseline leak (counts as baseline wins)
+THR-TUNED,forward,exrp_unconsented,6a baseline returns more,5,
+THR-TUNED,forward,exrp_unconsented,6b tie,8,
+THR-TUNED,forward,exrp_unconsented,6c baseline returns less,2,
+GEOFENCE,forward,exrp_unconsented,1 confirmatory owners,34,
+GEOFENCE,forward,exrp_unconsented,2 baseline row present,34,no baseline row
+GEOFENCE,forward,exrp_unconsented,3 n_P_gold > 0,20,P* empty under W2
+GEOFENCE,forward,exrp_unconsented,4 exrp_unconsented and utility defined,19,leak or utility undefined
+GEOFENCE,forward,exrp_unconsented,5 matched,19,no curve point at leak <= baseline leak (counts as baseline wins)
+GEOFENCE,forward,exrp_unconsented,6a baseline returns more,5,
+GEOFENCE,forward,exrp_unconsented,6b tie,13,
+GEOFENCE,forward,exrp_unconsented,6c baseline returns less,1,

@@ -1,0 +1,13 @@
+check,ok,detail
+qwen: run_meta errors empty,True,{}
+qwen: exposure rows = 34 owners x 4 arms x 9 units,True,"1224 rows, 34 owners"
+"qwen: contract_checks all 0, no missing_workload",True,"0 non-zero, 0 missing"
+qwen: FROZEN = confirmatory RQ1 bundle (every workload),True,"306 rows, 0 unmatched, all equal"
+qwen: 9 summary rows (R empty kept),True,9
+qwen: every counted key is in the cache (run complete),True,0 missing of 660
+gptoss: run_meta errors empty,True,{}
+gptoss: exposure rows = 34 owners x 4 arms x 9 units,True,"1224 rows, 34 owners"
+"gptoss: contract_checks all 0, no missing_workload",True,"0 non-zero, 0 missing"
+gptoss: FROZEN = confirmatory RQ1 bundle (every workload),True,"306 rows, 0 unmatched, all equal"
+gptoss: 9 summary rows (R empty kept),True,9
+gptoss: every counted key is in the cache (run complete),True,0 missing of 660

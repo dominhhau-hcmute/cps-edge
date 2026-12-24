@@ -1,0 +1,12 @@
+check,ok,detail
+owners with aci annotations (info),True,34
+e09_best_online: every issued set holds the best guess,True,all
+e09_best_post: set == aci set ∪ {best} for every record_id,True,all equal
+e09_best_post: L == {L of aci with best = false} by record_id,True,all equal
+aci |L| = 183 (paper),True,183
+L records whose best guess is 'true' = 71 (paper inv.L),True,71
+e09_best_post: L_removed = L records with best 'true',True,71
+e09_best_post: L_new = 0,True,0
+"e09_best_online: L (evidence, pooled) = L recomputed from annotations",True,116 vs 116
+"e09_best_post: L (evidence, pooled) = L recomputed from annotations",True,112 vs 112
+e09_best_post: added_best_guess = records whose set changed,True,597 vs 597

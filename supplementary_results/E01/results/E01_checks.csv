@@ -1,0 +1,125 @@
+check,ok,detail
+e01_delay60_goff: W1 rows = owners,True,34
+e01_delay60_goff: W1 outside_L = 0,True,0
+e01_delay60_goff: W3a rows = owners,True,34
+e01_delay60_goff: W3a outside_L = 0,True,0
+e01_delay60_goff: W2 rows = owners,True,34
+e01_delay60_goff: W2 outside_L_unconsented = 0,True,0
+e01_delay60_goff: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_delay60_goff: bound_ok everywhere,True,[]
+e01_delay60_g60: W1 rows = owners,True,34
+e01_delay60_g60: W1 outside_L = 0,True,0
+e01_delay60_g60: W3a rows = owners,True,34
+e01_delay60_g60: W3a outside_L = 0,True,0
+e01_delay60_g60: W2 rows = owners,True,34
+e01_delay60_g60: W2 outside_L_unconsented = 0,True,0
+e01_delay60_g60: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_delay60_g60: bound_ok everywhere,True,[]
+e01_eod_goff: W1 rows = owners,True,34
+e01_eod_goff: W1 outside_L = 0,True,0
+e01_eod_goff: W3a rows = owners,True,34
+e01_eod_goff: W3a outside_L = 0,True,0
+e01_eod_goff: W2 rows = owners,True,34
+e01_eod_goff: W2 outside_L_unconsented = 0,True,0
+e01_eod_goff: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_eod_goff: bound_ok everywhere,True,[]
+e01_eod_g60: W1 rows = owners,True,34
+e01_eod_g60: W1 outside_L = 0,True,0
+e01_eod_g60: W3a rows = owners,True,34
+e01_eod_g60: W3a outside_L = 0,True,0
+e01_eod_g60: W2 rows = owners,True,34
+e01_eod_g60: W2 outside_L_unconsented = 0,True,0
+e01_eod_g60: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_eod_g60: bound_ok everywhere,True,[]
+e01_rand10_goff: W1 rows = owners,True,34
+e01_rand10_goff: W1 outside_L = 0,True,0
+e01_rand10_goff: W3a rows = owners,True,34
+e01_rand10_goff: W3a outside_L = 0,True,0
+e01_rand10_goff: W2 rows = owners,True,34
+e01_rand10_goff: W2 outside_L_unconsented = 0,True,0
+e01_rand10_goff: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_rand10_goff: bound_ok everywhere,True,[]
+e01_rand10_g60: W1 rows = owners,True,34
+e01_rand10_g60: W1 outside_L = 0,True,0
+e01_rand10_g60: W3a rows = owners,True,34
+e01_rand10_g60: W3a outside_L = 0,True,0
+e01_rand10_g60: W2 rows = owners,True,34
+e01_rand10_g60: W2 outside_L_unconsented = 0,True,0
+e01_rand10_g60: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_rand10_g60: bound_ok everywhere,True,[]
+e01_withheld_goff: W1 rows = owners,True,34
+e01_withheld_goff: W1 outside_L = 0,True,0
+e01_withheld_goff: W3a rows = owners,True,34
+e01_withheld_goff: W3a outside_L = 0,True,0
+e01_withheld_goff: W2 rows = owners,True,34
+e01_withheld_goff: W2 outside_L_unconsented = 0,True,0
+e01_withheld_goff: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_withheld_goff: bound_ok everywhere,True,[]
+e01_withheld_g60: W1 rows = owners,True,34
+e01_withheld_g60: W1 outside_L = 0,True,0
+e01_withheld_g60: W3a rows = owners,True,34
+e01_withheld_g60: W3a outside_L = 0,True,0
+e01_withheld_g60: W2 rows = owners,True,34
+e01_withheld_g60: W2 outside_L_unconsented = 0,True,0
+e01_withheld_g60: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_withheld_g60: bound_ok everywhere,True,[]
+e01_none_goff: W1 rows = owners,True,34
+e01_none_goff: W1 outside_L = 0,True,0
+e01_none_goff: W3a rows = owners,True,34
+e01_none_goff: W3a outside_L = 0,True,0
+e01_none_goff: W2 rows = owners,True,34
+e01_none_goff: W2 outside_L_unconsented = 0,True,0
+e01_none_goff: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_none_goff: bound_ok everywhere,True,[]
+e01_none_g60: W1 rows = owners,True,34
+e01_none_g60: W1 outside_L = 0,True,0
+e01_none_g60: W3a rows = owners,True,34
+e01_none_g60: W3a outside_L = 0,True,0
+e01_none_g60: W2 rows = owners,True,34
+e01_none_g60: W2 outside_L_unconsented = 0,True,0
+e01_none_g60: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_none_g60: bound_ok everywhere,True,[]
+e01_delay60_g60a: W1 rows = owners,True,34
+e01_delay60_g60a: W1 outside_L = 0,True,0
+e01_delay60_g60a: W3a rows = owners,True,34
+e01_delay60_g60a: W3a outside_L = 0,True,0
+e01_delay60_g60a: W2 rows = owners,True,34
+e01_delay60_g60a: W2 outside_L_unconsented = 0,True,0
+e01_delay60_g60a: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_delay60_g60a: bound_ok everywhere,True,[]
+e01_eod_g60a: W1 rows = owners,True,34
+e01_eod_g60a: W1 outside_L = 0,True,0
+e01_eod_g60a: W3a rows = owners,True,34
+e01_eod_g60a: W3a outside_L = 0,True,0
+e01_eod_g60a: W2 rows = owners,True,34
+e01_eod_g60a: W2 outside_L_unconsented = 0,True,0
+e01_eod_g60a: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_eod_g60a: bound_ok everywhere,True,[]
+e01_rand10_g60a: W1 rows = owners,True,34
+e01_rand10_g60a: W1 outside_L = 0,True,0
+e01_rand10_g60a: W3a rows = owners,True,34
+e01_rand10_g60a: W3a outside_L = 0,True,0
+e01_rand10_g60a: W2 rows = owners,True,34
+e01_rand10_g60a: W2 outside_L_unconsented = 0,True,0
+e01_rand10_g60a: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_rand10_g60a: bound_ok everywhere,True,[]
+e01_withheld_g60a: W1 rows = owners,True,34
+e01_withheld_g60a: W1 outside_L = 0,True,0
+e01_withheld_g60a: W3a rows = owners,True,34
+e01_withheld_g60a: W3a outside_L = 0,True,0
+e01_withheld_g60a: W2 rows = owners,True,34
+e01_withheld_g60a: W2 outside_L_unconsented = 0,True,0
+e01_withheld_g60a: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_withheld_g60a: bound_ok everywhere,True,[]
+e01_none_g60a: W1 rows = owners,True,34
+e01_none_g60a: W1 outside_L = 0,True,0
+e01_none_g60a: W3a rows = owners,True,34
+e01_none_g60a: W3a outside_L = 0,True,0
+e01_none_g60a: W2 rows = owners,True,34
+e01_none_g60a: W2 outside_L_unconsented = 0,True,0
+e01_none_g60a: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e01_none_g60a: bound_ok everywhere,True,[]
+e01_delay60_goff RQ1 vs confirm: keys on both sides,True,"68 new, 68 ref, 0 unmatched"
+e01_delay60_goff RQ1 vs confirm: equal values (version included),True,all equal
+e01_delay60_goff RQ3 vs confirm: keys on both sides,True,"34 new, 34 ref, 0 unmatched"
+e01_delay60_goff RQ3 vs confirm: equal values (version included),True,all equal

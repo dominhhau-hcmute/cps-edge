@@ -1,0 +1,37 @@
+check,ok,detail
+main: owners (info; compared with the reference below),True,34
+main: all 11 arms present,True,ok
+"main: every (owner, workload, R) has the 11 arms",True,"306 units, 0 incomplete"
+main old arms vs confirmatory RQ1 bundle: keys on both sides,True,"918 new, 918 ref, 0 unmatched"
+main old arms vs confirmatory RQ1 bundle: equal values,True,all equal
+main: BIND-FRZ-RR outside_L = 0,True,0
+main: BIND-FRZ-RA outside_L = 0,True,0
+main: BIND-ARG-RR = ARGMAX-X (counts and returned ids),True,"1258 rows, 0 unequal"
+main: BIND-FRZ-RR = FROZEN (counts and returned ids),True,"1258 rows, 0 unequal"
+main: BIND-ARG-AA vs REQ-X differences all due to conflicted records,True,0
+home: owners (info; compared with the reference below),True,34
+home: all 11 arms present,True,ok
+"home: every (owner, workload, R) has the 11 arms",True,"272 units, 0 incomplete"
+home old arms vs home_ref (before code change): keys on both sides,True,"816 new, 816 ref, 0 unmatched"
+home old arms vs home_ref (before code change): equal values,True,all equal
+home: BIND-FRZ-RR outside_L = 0,True,0
+home: BIND-FRZ-RA outside_L = 0,True,0
+home W3a R exp: main_bind_other = 0 (negative control),True,0.0
+home W3a R outside_L: main_bind_other = 0 (negative control),True,0.0
+home W3b R1 exp: main_bind_other = 0 (negative control),True,0.0
+home W3b R1 outside_L: main_bind_other = 0 (negative control),True,0.0
+home W3b R5 exp: main_bind_other = 0 (negative control),True,0.0
+home W3b R5 outside_L: main_bind_other = 0 (negative control),True,0.0
+home W3b R20 exp: main_bind_other = 0 (negative control),True,0.0
+home W3b R20 outside_L: main_bind_other = 0 (negative control),True,0.0
+home W3b R100 exp: main_bind_other = 0 (negative control),True,0.0
+home W3b R100 outside_L: main_bind_other = 0 (negative control),True,0.0
+home W3c R exp: main_bind_other = 0 (negative control),True,0.0
+home W3c R outside_L: main_bind_other = 0 (negative control),True,0.0
+home W3d R exp: main_bind_other = 0 (negative control),True,0.0
+home W3d R outside_L: main_bind_other = 0 (negative control),True,0.0
+home W3e R exp: main_bind_other = 0 (negative control),True,0.0
+home W3e R outside_L: main_bind_other = 0 (negative control),True,0.0
+home: BIND-ARG-RR = ARGMAX-X (counts and returned ids),True,"1122 rows, 0 unequal"
+home: BIND-FRZ-RR = FROZEN (counts and returned ids),True,"1122 rows, 0 unequal"
+home: BIND-ARG-AA vs REQ-X differences all due to conflicted records,True,0

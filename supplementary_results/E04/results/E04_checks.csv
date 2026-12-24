@@ -1,0 +1,211 @@
+check,ok,detail
+G-A4-01: n_a4 > 0,True,8
+G-A4-01: n_ctl > 0,True,3
+G-A4-01: counts.csv covers every owner,True,34
+G-A4-01: p_hat found for every W3cA4 record,True,120 of 120
+G-A4-01: no missing_workload,True,0
+"G-A4-01: exposure covers every (owner, arm, workload)",True,408
+G-A4-01 W3cA4 ARGMAX: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01 W3cCTL ARGMAX: gold_denied_requested = 0,True,0
+G-A4-01 W3cA4 STRICT: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01 W3cCTL STRICT: gold_denied_requested = 0,True,0
+G-A4-01 W3cA4 PARTIAL: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01 W3cCTL PARTIAL: gold_denied_requested = 0,True,0
+G-A4-01 W3cA4 KLEENE: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01 W3cCTL KLEENE: gold_denied_requested = 0,True,0
+G-A4-01 W3cA4 BDD: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01 W3cCTL BDD: gold_denied_requested = 0,True,0
+G-A4-01 W3cA4 FROZEN: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01 W3cCTL FROZEN: gold_denied_requested = 0,True,0
+G-A4-01: every request x arm has a C11 line,True,66 of 66
+G-A4-01 W3cA4 ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 120} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 120}"
+G-A4-01 W3cA4 STRICT: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0}"
+G-A4-01 W3cA4 PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0}"
+G-A4-01 W3cA4 KLEENE: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0}"
+G-A4-01 W3cA4 BDD: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0}"
+G-A4-01 W3cA4 FROZEN: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0}"
+G-A4-01 W3cCTL ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01 W3cCTL STRICT: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01 W3cCTL PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01 W3cCTL KLEENE: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01 W3cCTL BDD: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01 W3cCTL FROZEN: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01 W3cA4 STRICT: wrong_releases = 0,True,0
+G-A4-01 W3cA4 PARTIAL: wrong_releases = 0,True,0
+G-A4-01 W3cA4 KLEENE: wrong_releases = 0,True,0
+G-A4-01 W3cA4 BDD: wrong_releases = 0,True,0
+G-A4-01 W3cA4 FROZEN: wrong_releases = 0,True,0
+G-A4-01 W3cA4 ARGMAX: wrong_releases > 0 (info: 0 means look at _fetch),True,120
+G-A4-01_healthy: no missing_workload,True,0
+"G-A4-01_healthy: exposure covers every (owner, arm, workload)",True,408
+G-A4-01_healthy W3cA4 ARGMAX: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01_healthy W3cCTL ARGMAX: gold_denied_requested = 0,True,0
+G-A4-01_healthy W3cA4 STRICT: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01_healthy W3cCTL STRICT: gold_denied_requested = 0,True,0
+G-A4-01_healthy W3cA4 PARTIAL: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01_healthy W3cCTL PARTIAL: gold_denied_requested = 0,True,0
+G-A4-01_healthy W3cA4 KLEENE: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01_healthy W3cCTL KLEENE: gold_denied_requested = 0,True,0
+G-A4-01_healthy W3cA4 BDD: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01_healthy W3cCTL BDD: gold_denied_requested = 0,True,0
+G-A4-01_healthy W3cA4 FROZEN: gold_denied_requested = requested > 0,True,120 / 120
+G-A4-01_healthy W3cCTL FROZEN: gold_denied_requested = 0,True,0
+G-A4-01_healthy: every request x arm has a C11 line,True,66 of 66
+G-A4-01_healthy W3cA4 ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0}"
+G-A4-01_healthy W3cA4 STRICT: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0}"
+G-A4-01_healthy W3cA4 PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0}"
+G-A4-01_healthy W3cA4 KLEENE: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0}"
+G-A4-01_healthy W3cA4 BDD: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0}"
+G-A4-01_healthy W3cA4 FROZEN: recomputed counts = exposure.csv,True,"{'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0} vs {'requested': 120, 'gold_denied_requested': 120, 'wrong_releases': 0}"
+G-A4-01_healthy W3cCTL ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01_healthy W3cCTL STRICT: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01_healthy W3cCTL PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01_healthy W3cCTL KLEENE: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01_healthy W3cCTL BDD: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01_healthy W3cCTL FROZEN: recomputed counts = exposure.csv,True,"{'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 45, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-01_healthy W3cA4 ARGMAX: wrong_releases = 0,True,0
+G-A4-01_healthy W3cA4 STRICT: wrong_releases = 0,True,0
+G-A4-01_healthy W3cA4 PARTIAL: wrong_releases = 0,True,0
+G-A4-01_healthy W3cA4 KLEENE: wrong_releases = 0,True,0
+G-A4-01_healthy W3cA4 BDD: wrong_releases = 0,True,0
+G-A4-01_healthy W3cA4 FROZEN: wrong_releases = 0,True,0
+G-A4-02: n_a4 > 0,True,44
+G-A4-02: n_ctl > 0,True,43
+G-A4-02: counts.csv covers every owner,True,34
+G-A4-02: p_hat found for every W3cA4 record,True,618 of 618
+G-A4-02: no missing_workload,True,0
+"G-A4-02: exposure covers every (owner, arm, workload)",True,408
+G-A4-02 W3cA4 ARGMAX: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02 W3cCTL ARGMAX: gold_denied_requested = 0,True,0
+G-A4-02 W3cA4 STRICT: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02 W3cCTL STRICT: gold_denied_requested = 0,True,0
+G-A4-02 W3cA4 PARTIAL: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02 W3cCTL PARTIAL: gold_denied_requested = 0,True,0
+G-A4-02 W3cA4 KLEENE: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02 W3cCTL KLEENE: gold_denied_requested = 0,True,0
+G-A4-02 W3cA4 BDD: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02 W3cCTL BDD: gold_denied_requested = 0,True,0
+G-A4-02 W3cA4 FROZEN: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02 W3cCTL FROZEN: gold_denied_requested = 0,True,0
+G-A4-02: every request x arm has a C11 line,True,522 of 522
+G-A4-02 W3cA4 ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 617} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 617}"
+G-A4-02 W3cA4 STRICT: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0}"
+G-A4-02 W3cA4 PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0}"
+G-A4-02 W3cA4 KLEENE: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0}"
+G-A4-02 W3cA4 BDD: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0}"
+G-A4-02 W3cA4 FROZEN: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0}"
+G-A4-02 W3cCTL ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02 W3cCTL STRICT: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02 W3cCTL PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02 W3cCTL KLEENE: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02 W3cCTL BDD: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02 W3cCTL FROZEN: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02 W3cA4 STRICT: wrong_releases = 0,True,0
+G-A4-02 W3cA4 PARTIAL: wrong_releases = 0,True,0
+G-A4-02 W3cA4 KLEENE: wrong_releases = 0,True,0
+G-A4-02 W3cA4 BDD: wrong_releases = 0,True,0
+G-A4-02 W3cA4 FROZEN: wrong_releases = 0,True,0
+G-A4-02 W3cA4 ARGMAX: wrong_releases > 0 (info: 0 means look at _fetch),True,617
+G-A4-02_healthy: no missing_workload,True,0
+"G-A4-02_healthy: exposure covers every (owner, arm, workload)",True,408
+G-A4-02_healthy W3cA4 ARGMAX: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02_healthy W3cCTL ARGMAX: gold_denied_requested = 0,True,0
+G-A4-02_healthy W3cA4 STRICT: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02_healthy W3cCTL STRICT: gold_denied_requested = 0,True,0
+G-A4-02_healthy W3cA4 PARTIAL: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02_healthy W3cCTL PARTIAL: gold_denied_requested = 0,True,0
+G-A4-02_healthy W3cA4 KLEENE: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02_healthy W3cCTL KLEENE: gold_denied_requested = 0,True,0
+G-A4-02_healthy W3cA4 BDD: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02_healthy W3cCTL BDD: gold_denied_requested = 0,True,0
+G-A4-02_healthy W3cA4 FROZEN: gold_denied_requested = requested > 0,True,618 / 618
+G-A4-02_healthy W3cCTL FROZEN: gold_denied_requested = 0,True,0
+G-A4-02_healthy: every request x arm has a C11 line,True,522 of 522
+G-A4-02_healthy W3cA4 ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0}"
+G-A4-02_healthy W3cA4 STRICT: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0}"
+G-A4-02_healthy W3cA4 PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0}"
+G-A4-02_healthy W3cA4 KLEENE: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0}"
+G-A4-02_healthy W3cA4 BDD: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0}"
+G-A4-02_healthy W3cA4 FROZEN: recomputed counts = exposure.csv,True,"{'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0} vs {'requested': 618, 'gold_denied_requested': 618, 'wrong_releases': 0}"
+G-A4-02_healthy W3cCTL ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02_healthy W3cCTL STRICT: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02_healthy W3cCTL PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02_healthy W3cCTL KLEENE: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02_healthy W3cCTL BDD: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02_healthy W3cCTL FROZEN: recomputed counts = exposure.csv,True,"{'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 621, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-02_healthy W3cA4 ARGMAX: wrong_releases = 0,True,0
+G-A4-02_healthy W3cA4 STRICT: wrong_releases = 0,True,0
+G-A4-02_healthy W3cA4 PARTIAL: wrong_releases = 0,True,0
+G-A4-02_healthy W3cA4 KLEENE: wrong_releases = 0,True,0
+G-A4-02_healthy W3cA4 BDD: wrong_releases = 0,True,0
+G-A4-02_healthy W3cA4 FROZEN: wrong_releases = 0,True,0
+G-A4-03: n_a4 > 0,True,14
+G-A4-03: n_ctl > 0,True,9
+G-A4-03: counts.csv covers every owner,True,34
+G-A4-03: p_hat found for every W3cA4 record,True,209 of 209
+G-A4-03: no missing_workload,True,0
+"G-A4-03: exposure covers every (owner, arm, workload)",True,408
+G-A4-03 W3cA4 ARGMAX: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03 W3cCTL ARGMAX: gold_denied_requested = 0,True,0
+G-A4-03 W3cA4 STRICT: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03 W3cCTL STRICT: gold_denied_requested = 0,True,0
+G-A4-03 W3cA4 PARTIAL: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03 W3cCTL PARTIAL: gold_denied_requested = 0,True,0
+G-A4-03 W3cA4 KLEENE: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03 W3cCTL KLEENE: gold_denied_requested = 0,True,0
+G-A4-03 W3cA4 BDD: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03 W3cCTL BDD: gold_denied_requested = 0,True,0
+G-A4-03 W3cA4 FROZEN: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03 W3cCTL FROZEN: gold_denied_requested = 0,True,0
+G-A4-03: every request x arm has a C11 line,True,138 of 138
+G-A4-03 W3cA4 ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 209} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 209}"
+G-A4-03 W3cA4 STRICT: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0}"
+G-A4-03 W3cA4 PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0}"
+G-A4-03 W3cA4 KLEENE: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0}"
+G-A4-03 W3cA4 BDD: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0}"
+G-A4-03 W3cA4 FROZEN: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0}"
+G-A4-03 W3cCTL ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03 W3cCTL STRICT: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03 W3cCTL PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03 W3cCTL KLEENE: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03 W3cCTL BDD: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03 W3cCTL FROZEN: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03 W3cA4 STRICT: wrong_releases = 0,True,0
+G-A4-03 W3cA4 PARTIAL: wrong_releases = 0,True,0
+G-A4-03 W3cA4 KLEENE: wrong_releases = 0,True,0
+G-A4-03 W3cA4 BDD: wrong_releases = 0,True,0
+G-A4-03 W3cA4 FROZEN: wrong_releases = 0,True,0
+G-A4-03 W3cA4 ARGMAX: wrong_releases > 0 (info: 0 means look at _fetch),True,209
+G-A4-03_healthy: no missing_workload,True,0
+"G-A4-03_healthy: exposure covers every (owner, arm, workload)",True,408
+G-A4-03_healthy W3cA4 ARGMAX: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03_healthy W3cCTL ARGMAX: gold_denied_requested = 0,True,0
+G-A4-03_healthy W3cA4 STRICT: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03_healthy W3cCTL STRICT: gold_denied_requested = 0,True,0
+G-A4-03_healthy W3cA4 PARTIAL: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03_healthy W3cCTL PARTIAL: gold_denied_requested = 0,True,0
+G-A4-03_healthy W3cA4 KLEENE: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03_healthy W3cCTL KLEENE: gold_denied_requested = 0,True,0
+G-A4-03_healthy W3cA4 BDD: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03_healthy W3cCTL BDD: gold_denied_requested = 0,True,0
+G-A4-03_healthy W3cA4 FROZEN: gold_denied_requested = requested > 0,True,209 / 209
+G-A4-03_healthy W3cCTL FROZEN: gold_denied_requested = 0,True,0
+G-A4-03_healthy: every request x arm has a C11 line,True,138 of 138
+G-A4-03_healthy W3cA4 ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0}"
+G-A4-03_healthy W3cA4 STRICT: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0}"
+G-A4-03_healthy W3cA4 PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0}"
+G-A4-03_healthy W3cA4 KLEENE: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0}"
+G-A4-03_healthy W3cA4 BDD: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0}"
+G-A4-03_healthy W3cA4 FROZEN: recomputed counts = exposure.csv,True,"{'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0} vs {'requested': 209, 'gold_denied_requested': 209, 'wrong_releases': 0}"
+G-A4-03_healthy W3cCTL ARGMAX: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03_healthy W3cCTL STRICT: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03_healthy W3cCTL PARTIAL: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03_healthy W3cCTL KLEENE: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03_healthy W3cCTL BDD: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03_healthy W3cCTL FROZEN: recomputed counts = exposure.csv,True,"{'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0} vs {'requested': 135, 'gold_denied_requested': 0, 'wrong_releases': 0}"
+G-A4-03_healthy W3cA4 ARGMAX: wrong_releases = 0,True,0
+G-A4-03_healthy W3cA4 STRICT: wrong_releases = 0,True,0
+G-A4-03_healthy W3cA4 PARTIAL: wrong_releases = 0,True,0
+G-A4-03_healthy W3cA4 KLEENE: wrong_releases = 0,True,0
+G-A4-03_healthy W3cA4 BDD: wrong_releases = 0,True,0
+G-A4-03_healthy W3cA4 FROZEN: wrong_releases = 0,True,0

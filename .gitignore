@@ -198,3 +198,7 @@ results/explore/e02/run/
 data_explore_geo/
 data_lenient/annotations/
 data/workloads_explore/
+!supplementary_results/*/results/
+!supplementary_results/*/results/
+!supplementary_results/*/results/logs/
+!supplementary_results/**/*.log

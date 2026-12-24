@@ -1,0 +1,7 @@
+model,seed,distinct_prompts,invalid_answers,invalid_share
+qwen2.5:32b,0,220,0,0.0
+qwen2.5:32b,1,220,0,0.0
+qwen2.5:32b,2,220,0,0.0
+gpt-oss:20b,0,220,1,0.004545454545454545
+gpt-oss:20b,1,220,0,0.0
+gpt-oss:20b,2,220,2,0.00909090909090909

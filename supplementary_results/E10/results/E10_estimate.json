@@ -1,0 +1,22 @@
+{
+ "system_sha256": "eb59761d617be990907f18311873d73e33f7fd037b515f840e049f281aa50a61",
+ "models": {
+  "qwen2.5:32b": {
+   "distinct_prompts": 660,
+   "cached": 333,
+   "uncached": 327,
+   "pilot_rows": 450,
+   "pilot_median_latency_ms": 7987.0,
+   "estimate_hours_serial": 0.7254858333333334
+  },
+  "gpt-oss:20b": {
+   "distinct_prompts": 660,
+   "cached": 333,
+   "uncached": 327,
+   "pilot_rows": 450,
+   "pilot_median_latency_ms": 21894.0,
+   "estimate_hours_serial": 1.988705
+  }
+ },
+ "note": "serial estimate = pilot median latency x prompts not yet cached; parallel requests to one Ollama model do not scale linearly on one GPU"
+}

@@ -1,0 +1,16 @@
+check,ok,detail
+owners in exposure.csv (info),True,34
+W3b/W3e old arms vs confirmatory RQ1 bundle: keys on both sides,True,"680 new, 680 ref, 0 unmatched"
+W3b/W3e old arms vs confirmatory RQ1 bundle: equal values,True,all equal
+pooled exp W3e FROZEN = 52,True,52
+pooled exp W3e REFRESH-ROLL = 20,True,20
+pooled exp W3e REFRESH-RAND = 21,True,21
+pooled exp W3b/R100 FROZEN = 58,True,58
+pooled exp W3b/R100 REFRESH-ROLL = 89,True,89
+contract_checks.csv all 0,True,"1360 rows, 0 non-zero"
+outside_union_L present and 0,True,612
+veto_outside_frozen present and 0,True,204
+outside_union_L of REFRESH-PIN present,True,204
+"REFRESH-PIN log: one pin-<k> per record, k = pin_boundary(t_record)",True,0
+d = gained - lost (totals),True,
+exp from finals + aci H = exposure.csv,True,equal

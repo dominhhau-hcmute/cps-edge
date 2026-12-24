@@ -1,0 +1,17 @@
+check,ok,detail
+e09_best_online: W1 rows = owners,True,34
+e09_best_online: W1 outside_L = 0,True,0
+e09_best_online: W3a rows = owners,True,34
+e09_best_online: W3a outside_L = 0,True,0
+e09_best_online: W2 rows = owners,True,34
+e09_best_online: W2 outside_L_unconsented = 0,True,0
+e09_best_online: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e09_best_online: bound_ok everywhere,True,[]
+e09_best_post: W1 rows = owners,True,34
+e09_best_post: W1 outside_L = 0,True,0
+e09_best_post: W3a rows = owners,True,34
+e09_best_post: W3a outside_L = 0,True,0
+e09_best_post: W2 rows = owners,True,34
+e09_best_post: W2 outside_L_unconsented = 0,True,0
+e09_best_post: L (evidence) = L_size (RQ1 L_per_owner),True,all equal
+e09_best_post: bound_ok everywhere,True,[]

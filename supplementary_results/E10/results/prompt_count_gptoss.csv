@@ -1,0 +1,4 @@
+model,seed,distinct_prompts,cached,uncached
+gpt-oss:20b,0,220,111,109
+gpt-oss:20b,1,220,111,109
+gpt-oss:20b,2,220,111,109

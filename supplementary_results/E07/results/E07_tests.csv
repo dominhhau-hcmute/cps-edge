@@ -1,0 +1,11 @@
+comparison,direction,leak,family,n_matched,n_nonzero,mean_diff,median_diff,p_value,method,p_mc_check,dominated_share,p_holm
+THR-TUNED,forward,exrp,forward_exrp,12,6,-0.028816496860507062,0.0,0.375,exact,0.37529812350938246,0.5789473684210527,0.375
+GEOFENCE,forward,exrp,forward_exrp,19,6,-0.017914496526904234,0.0,0.0625,exact,0.06290968545157274,0.2631578947368421,0.125
+THR-TUNED,forward,exrp_unconsented,forward_exrp_unconsented,15,7,-0.02438985448812836,0.0,0.328125,exact,0.32703836480817594,0.47368421052631576,0.328125
+GEOFENCE,forward,exrp_unconsented,forward_exrp_unconsented,19,6,-0.017914496526904234,0.0,0.0625,exact,0.06290968545157274,0.2631578947368421,0.125
+THR-TUNED,reverse,exrp,reverse_exrp,16,10,0.03379564431868105,0.003007325710269515,0.158203125,exact,,0.21052631578947367,0.31640625
+GEOFENCE,reverse,exrp,reverse_exrp,8,1,0.010489510489510495,0.0,1.0,exact,,0.5789473684210527,1.0
+THR-TUNED@main vs FROZEN e0.01 (direct),reverse,exrp,descriptive,12,7,-0.012797594915114252,0.0,0.328125,exact,,,
+THR-TUNED,reverse,exrp_unconsented,reverse_exrp_unconsented,17,10,0.0322190185936414,0.0028248587570621764,0.158203125,exact,,0.15789473684210525,0.25
+GEOFENCE,reverse,exrp_unconsented,reverse_exrp_unconsented,16,4,0.02290841155113544,0.0,0.125,exact,,0.15789473684210525,0.25
+THR-TUNED@main vs FROZEN e0.01 (direct),reverse,exrp_unconsented,descriptive,13,8,2.1154989598678367e-05,0.0,1.0,exact,,,

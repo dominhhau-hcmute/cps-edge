@@ -1,0 +1,16 @@
+check,ok,detail
+a20: parquet files = owners ok,True,"34 files, 34 ok, not ok []"
+a20: mean frac_no_point (info),True,0.1928
+a20: owners with no learnt geofence (info),True,6
+a50: parquet files = owners ok,True,"34 files, 34 ok, not ok []"
+a50: mean frac_no_point (info),True,0.1928
+a50: owners with no learnt geofence (info),True,6
+a100: parquet files = owners ok,True,"34 files, 34 ok, not ok []"
+a100: mean frac_no_point (info),True,0.1928
+a100: owners with no learnt geofence (info),True,6
+a200: parquet files = owners ok,True,"34 files, 34 ok, not ok []"
+a200: mean frac_no_point (info),True,0.1928
+a200: owners with no learnt geofence (info),True,6
+same not-ok owners at every accuracy,True,"{20: [], 50: [], 100: [], 200: []}"
+reproduction geofence_a50: sets equal by record_id,True,"differ [], present on one side only []"
+reproduction mondrian_geo: sets equal by record_id,True,"differ [], present on one side only []"

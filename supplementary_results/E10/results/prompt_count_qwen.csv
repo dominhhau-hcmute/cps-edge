@@ -1,0 +1,4 @@
+model,seed,distinct_prompts,cached,uncached
+qwen2.5:32b,0,220,111,109
+qwen2.5:32b,1,220,111,109
+qwen2.5:32b,2,220,111,109

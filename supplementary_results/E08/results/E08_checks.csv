@@ -1,0 +1,8 @@
+check,ok,detail
+errors empty,True,ok
+"every (owner, workload) has a workload file",True,ok
+every key exactly once in each of the 13 configurations,True,"4178 keys, counts [13]"
+labels identical across configurations,True,0
+W2: blocks > 0 and positives > 0,True,"3566 blocks, 1049 positive, 448 with unlabelled minutes"
+W3a: blocks > 0 and positives > 0,True,"612 blocks, 278 positive, 146 with unlabelled minutes"
+replay: added_after_first = 0 and first_masked_frac = masked_frac,True,"0 rows with records added, 0 rows with a different first mask"

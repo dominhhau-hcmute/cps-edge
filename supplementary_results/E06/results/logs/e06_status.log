@@ -1,0 +1,39 @@
+E06 start 2026-12-20T17:19:55 commit 747c66b
+geofence a20 exit 0 2026-12-20T17:20:04
+geofence a50 exit 0 2026-12-20T17:20:10
+geofence a100 exit 0 2026-12-20T17:20:16
+geofence a200 exit 0 2026-12-20T17:20:23
+e06a_check exit 0
+  ok   a20: parquet files = owners ok -> 34 files, 34 ok, not ok []
+  ok   a20: mean frac_no_point (info) -> 0.1928
+  ok   a20: owners with no learnt geofence (info) -> 6
+  ok   a50: parquet files = owners ok -> 34 files, 34 ok, not ok []
+  ok   a50: mean frac_no_point (info) -> 0.1928
+  ok   a50: owners with no learnt geofence (info) -> 6
+  ok   a100: parquet files = owners ok -> 34 files, 34 ok, not ok []
+  ok   a100: mean frac_no_point (info) -> 0.1928
+  ok   a100: owners with no learnt geofence (info) -> 6
+  ok   a200: parquet files = owners ok -> 34 files, 34 ok, not ok []
+  ok   a200: mean frac_no_point (info) -> 0.1928
+  ok   a200: owners with no learnt geofence (info) -> 6
+  ok   same not-ok owners at every accuracy -> {20: [], 50: [], 100: [], 200: []}
+  ok   reproduction geofence_a50: sets equal by record_id -> differ [], present on one side only []
+  ok   reproduction mondrian_geo: sets equal by record_id -> differ [], present on one side only []
+store a20 exit 0
+store a100 exit 0
+store a200 exit 0
+rq1 a20 exit 0 2026-12-20T17:21:13
+rq3 a20 exit 0 2026-12-20T17:21:23
+rq1 a50 exit 0 2026-12-20T17:21:56
+rq3 a50 exit 0 2026-12-20T17:22:07
+rq1 a100 exit 0 2026-12-20T17:22:40
+rq3 a100 exit 0 2026-12-20T17:22:50
+rq1 a200 exit 0 2026-12-20T17:23:23
+rq3 a200 exit 0 2026-12-20T17:23:33
+e06a_summarize exit 0
+confirmatory mondrian_geo and geofence_a50 unchanged: True
+calibrate lenient exit 0 2026-12-20T17:26:58
+lenient aci parquet files: 34
+store lenient exit 0
+e06b_compare exit 0
+rq1 lenient exit 0 2026-12-20T17:27:39

@@ -1,0 +1,11 @@
+E09 start 2026-12-20T20:36:42 commit 54485b9
+build trial exit 0
+build exit 0 2026-12-20T20:37:03
+configs: 4
+run rq1_e09_best_online.yaml exit 0 2026-12-20T20:37:37
+run rq1_e09_best_post.yaml exit 0 2026-12-20T20:38:09
+run rq3_e09_best_online.yaml exit 0 2026-12-20T20:38:19
+run rq3_e09_best_post.yaml exit 0 2026-12-20T20:38:29
+e01_summarize --exp e09 exit 0
+e09_summarize exit 0
+E01 annotations and stores unchanged: True

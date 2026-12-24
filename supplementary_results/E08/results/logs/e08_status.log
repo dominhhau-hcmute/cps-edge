@@ -1,0 +1,6 @@
+E08 start 2026-12-20T18:58:55 commit d5b6ce0
+spans run skipped (already done)
+spans check exit 0
+  78 rows new, 78 ref, 0 unmatched keys, differing columns: none
+trial exit 0 2026-12-20T19:00:17 (2 owners: code check only, AUCs not read)
+run exit 0 2026-12-20T19:08:26

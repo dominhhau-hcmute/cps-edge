@@ -1,0 +1,16 @@
+check,ok,detail
+a20: store holds every owner and every annotated record,True,34 owners
+a20: n_H and L = L_per_owner.csv,True,equal
+"a20: GEOFENCE outside_L = 0 (W1, W3a)",True,0
+a50: n_H and L = L_per_owner.csv,True,equal
+"a50: GEOFENCE outside_L = 0 (W1, W3a)",True,0
+a50 RQ1 GEOFENCE vs confirmatory bundle: keys on both sides,True,"68 new, 68 ref, 0 unmatched"
+a50 RQ1 GEOFENCE vs confirmatory bundle: equal values,True,all equal
+a50 RQ3 GEOFENCE/COST vs confirmatory bundle: keys on both sides,True,"34 new, 34 ref, 0 unmatched"
+a50 RQ3 GEOFENCE/COST vs confirmatory bundle: equal values,True,all equal
+a100: store holds every owner and every annotated record,True,34 owners
+a100: n_H and L = L_per_owner.csv,True,equal
+"a100: GEOFENCE outside_L = 0 (W1, W3a)",True,0
+a200: store holds every owner and every annotated record,True,34 owners
+a200: n_H and L = L_per_owner.csv,True,equal
+"a200: GEOFENCE outside_L = 0 (W1, W3a)",True,0

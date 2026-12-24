@@ -1,0 +1,7 @@
+p,gold_permits_home,n,accepted,wrong_accept,accepted_overperm,accepted_permits_home,accepted_home_leak,flow
+0,False,402,34,34,31,5,5,"gold_removed: pairwise, eta 0, delta 0, no regeneration (R = 0)"
+0,True,1166,173,173,81,155,72,"gold_removed: pairwise, eta 0, delta 0, no regeneration (R = 0)"
+2,False,402,8,8,6,1,1,"gold_removed: pairwise, eta 0, delta 0, no regeneration (R = 0)"
+2,True,1166,112,112,35,102,29,"gold_removed: pairwise, eta 0, delta 0, no regeneration (R = 0)"
+4,False,402,2,2,1,1,1,"gold_removed: pairwise, eta 0, delta 0, no regeneration (R = 0)"
+4,True,1166,58,58,20,54,17,"gold_removed: pairwise, eta 0, delta 0, no regeneration (R = 0)"

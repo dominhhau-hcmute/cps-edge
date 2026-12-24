@@ -1,0 +1,2 @@
+20261220T211150-v0.2.0-rq1-confirm-llm-qwen
+20261220T212538-v0.2.0-rq1-confirm-llm-gptoss

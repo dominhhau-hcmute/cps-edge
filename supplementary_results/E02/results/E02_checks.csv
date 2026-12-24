@@ -1,0 +1,42 @@
+check,ok,detail
+outcomes vs confirm: unique keys (new),True,0
+outcomes vs confirm: unique keys (ref),True,0
+outcomes vs confirm: same columns,True,"{'only_new': [], 'only_ref': []}"
+outcomes vs confirm: rows matched,True,"26460 new, 26460 ref, 0 unmatched"
+outcomes vs confirm: equal values,True,all equal
+goldremoved vs confirm: unique keys (new),True,0
+goldremoved vs confirm: unique keys (ref),True,0
+goldremoved vs confirm: same columns,True,"{'only_new': [], 'only_ref': []}"
+goldremoved vs confirm: rows matched,True,"4704 new, 4704 ref, 0 unmatched"
+goldremoved vs confirm: equal values,True,all equal
+summary.csv equal,True,196 / 196 rows
+"h5.json equal (except config_sha256, seconds)",True,equal
+no harness errors,True,{}
+SC rows = 1890,True,1890
+gold in candidates = 1568 (not: 322),True,"1568 in, 322 not"
+tuples whose gold never permits at home (E02 §3: 432),True,432
+"n of ('ONESHOT', '', '', '') = 1890",True,1890
+"n of ('OURS', 'infogain', '0', '0.0') = 1890",True,1890
+"n of ('OURS', 'infogain', '0', '0.05') = 1890",True,1890
+"n of ('OURS', 'infogain', '2', '0.0') = 1890",True,1890
+"n of ('OURS', 'infogain', '2', '0.05') = 1890",True,1890
+"n of ('OURS', 'infogain', '4', '0.0') = 1890",True,1890
+"n of ('OURS', 'infogain', '4', '0.05') = 1890",True,1890
+"n of ('OURS', 'pairwise', '0', '0.0') = 1890",True,1890
+"n of ('OURS', 'pairwise', '0', '0.05') = 1890",True,1890
+"n of ('OURS', 'pairwise', '2', '0.0') = 1890",True,1890
+"n of ('OURS', 'pairwise', '2', '0.05') = 1890",True,1890
+"n of ('OURS', 'pairwise', '4', '0.0') = 1890",True,1890
+"n of ('OURS', 'pairwise', '4', '0.05') = 1890",True,1890
+"n of ('SC', '', '', '') = 1890",True,1890
+goldremoved n of p=0 = 1568 (ABSTAIN included),True,1568
+goldremoved n of p=2 = 1568 (ABSTAIN included),True,1568
+goldremoved n of p=4 = 1568 (ABSTAIN included),True,1568
+outcomes: home_leak => overperm and permits_home,True,0
+outcomes: gold forbids home => permits_home == home_leak,True,0
+outcomes: gold_permits_home on every row,True,0
+goldremoved: home_leak => overperm and permits_home,True,0
+goldremoved: gold forbids home => permits_home == home_leak,True,0
+goldremoved: gold_permits_home on every row,True,0
+golds permitting at home (E02 §3: 74 of 93),True,74 of 93
+"E02_summary totals n = 1890 per (pipeline, strategy, p, eta)",True,ok

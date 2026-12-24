@@ -1,0 +1,27 @@
+{
+ "note": "latency_ms is that of the STORED answer (the winning successful call), without retries or calls that lost a race between processes: the total is a lower bound of model time. Only keys NOT cached before the run are counted; pilot rows are older measurements.",
+ "models": {
+  "qwen2.5:32b": {
+   "distinct_prompts": 660,
+   "cached_before_run": 333,
+   "uncached_before_run": 327,
+   "new_calls_found": 327,
+   "latency_ms_total": 987119,
+   "latency_ms_median": 2808,
+   "tokens_in_total": 105987,
+   "tokens_out_total": 2289,
+   "rows_missing_tokens": 0
+  },
+  "gpt-oss:20b": {
+   "distinct_prompts": 660,
+   "cached_before_run": 333,
+   "uncached_before_run": 327,
+   "new_calls_found": 327,
+   "latency_ms_total": 2386365,
+   "latency_ms_median": 5951,
+   "tokens_in_total": 123141,
+   "tokens_out_total": 143067,
+   "rows_missing_tokens": 0
+  }
+ }
+}

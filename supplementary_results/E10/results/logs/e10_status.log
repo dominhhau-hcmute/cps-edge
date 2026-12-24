@@ -1,0 +1,13 @@
+E10 count start 2026-12-20T20:52:39 commit 3841896
+cache backup cache\llm\llm_cache_backup_20261220.sqlite sha256 E76678ADDF8BA9BA1BF1415696C8845AD0BB556E1F841085573FE27338DD59C6 equal: True
+ollama: ollama version is 0.40.24
+count qwen exit 0 2026-12-20T20:55:22
+count gptoss exit 0 2026-12-20T20:58:04
+e10_count exit 0
+real cache unchanged by the count: True
+COUNT DONE 2026-12-20T20:58:05: report the estimate before running run_e10.ps1
+E10 run start 2026-12-20T21:09:50 commit 3841896
+llm check exit 0
+run qwen exit 0 2026-12-20T21:25:38
+run gptoss exit 0 2026-12-20T21:46:01
+e10_summarize exit 0

@@ -1,0 +1,6 @@
+check,ok,detail
+every confirmatory owner has an original-label file and the four annotations,True,ok
+anchored t_utc = truth t_utc (100 %),True,ok
+zone = owners.csv time_zone,True,ok
+"original timestamps unique, in seconds",True,ok
+share of processed-home test minutes also reported AT_HOME originally (> 0.5),True,0.6824

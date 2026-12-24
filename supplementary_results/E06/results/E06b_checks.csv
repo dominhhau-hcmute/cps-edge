@@ -1,0 +1,5 @@
+check,ok,detail
+every strict owner has a lenient annotation,True,ok
+test minutes (t_utc) identical,True,ok
+positive minutes identical,True,ok
+"strict L total = L_size of the confirmatory RQ1 bundle (183 of 19,988)",True,"L 183 vs 183, n_H 19988 vs 19988"

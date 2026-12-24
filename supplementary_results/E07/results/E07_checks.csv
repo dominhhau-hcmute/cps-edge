@@ -1,0 +1,14 @@
+check,ok,detail
+h3_summary.errors empty,True,{}
+reference_check.records_differing = 0,True,0
+outside_L_unconsented_nonzero empty,True,[]
+"curves.csv: 34 owners x 17 points = 578 rows, no duplicate (owner, point)",True,"578 rows, 34 owners, 0 duplicates"
+THR-TUNED exrp flow = paper numbers,True,equal
+GEOFENCE exrp flow = paper numbers,True,equal
+compare() from curves.csv = h3_owners.csv of the bundle,True,"0 unmatched keys, all equal"
+"THR-TUNED exrp p_exact = 0.375, p_holm = 0.375",True,"0.375, 0.375"
+THR-TUNED exrp: |p_exact - p_MC| < 0.01,True,0.375 vs 0.37529812350938246
+"GEOFENCE exrp p_exact = 0.0625, p_holm = 0.125",True,"0.0625, 0.125"
+GEOFENCE exrp: |p_exact - p_MC| < 0.01,True,0.0625 vs 0.06290968545157274
+THR-TUNED exrp_unconsented: |p_exact - p_MC| < 0.01,True,0.328125 vs 0.32703836480817594
+GEOFENCE exrp_unconsented: |p_exact - p_MC| < 0.01,True,0.0625 vs 0.06290968545157274

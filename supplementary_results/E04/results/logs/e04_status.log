@@ -1,0 +1,20 @@
+E04 start 2026-12-20T16:30:22 commit 32bd3b6
+gold G-A4-01 exit 0
+build G-A4-01 exit 0 2026-12-20T16:30:27
+  G-A4-01: owners 34, n_eligible 382, n_a4 8, n_ctl_candidates 289, n_ctl 3, n_ctl_sensitive 3
+  outage check: 11 requests, 0 not covered
+run G-A4-01 exit 0 2026-12-20T16:30:33
+healthy G-A4-01 exit 0 2026-12-20T16:30:38
+gold G-A4-02 exit 0
+build G-A4-02 exit 0 2026-12-20T16:30:43
+  G-A4-02: owners 34, n_eligible 382, n_a4 44, n_ctl_candidates 299, n_ctl 43, n_ctl_sensitive 0
+  outage check: 87 requests, 0 not covered
+run G-A4-02 exit 0 2026-12-20T16:30:49
+healthy G-A4-02 exit 0 2026-12-20T16:30:55
+gold G-A4-03 exit 0
+build G-A4-03 exit 0 2026-12-20T16:30:59
+  G-A4-03: owners 34, n_eligible 382, n_a4 14, n_ctl_candidates 353, n_ctl 9, n_ctl_sensitive 9
+  outage check: 23 requests, 0 not covered
+run G-A4-03 exit 0 2026-12-20T16:31:05
+healthy G-A4-03 exit 0 2026-12-20T16:31:11
+summarize exit 0 2026-12-20T16:31:14

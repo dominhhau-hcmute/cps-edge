@@ -1,0 +1,7 @@
+E05 start 2026-12-20T16:55:37 commit 65d35f8
+build exit 0 2026-12-20T16:55:43
+  W3f: owners 34, targets 724, requests 5792, targets with step 0: 19, distinct 6-h states per target (anchor = trace start): min 1, median 4.0, max 8
+  checks ok: W3f targets = W3b/R1 targets, first t_access equal, W3b/W3e copies identical
+trial exit 0 2026-12-20T16:57:24
+run exit 0 2026-12-20T17:08:15
+summarize exit 0 2026-12-20T17:08:25
